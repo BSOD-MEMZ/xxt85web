@@ -106,7 +106,7 @@
 
         if (elPrimary) elPrimary.href = sourceUrl;
         if (elPrimarySub) {
-            elPrimarySub.textContent = ['Windows 7 SP1+', '免安装', size].filter(Boolean).join(' · ');
+            elPrimarySub.textContent = ['Windows 7 SP1+', 'ZIP', size].filter(Boolean).join(' · ');
         }
 
         if (elCopy) {
@@ -136,7 +136,7 @@
                 : '没能从 GitHub 取到版本信息（网络不通或接口临时出错）。';
         }
         set('[data-rel-ver]', '见 Releases');
-        if (elPrimarySub) elPrimarySub.textContent = 'Windows 7 SP1+ · 免安装 · 去 Releases 页面挑一个';
+        if (elPrimarySub) elPrimarySub.textContent = 'Windows 7 SP1+ · ZIP · 去 Releases 页面挑一个';
         if (elPrimary) elPrimary.href = window.CppSekai ? window.CppSekai.releasesUrl : '';
 
         if (elMirrorList) {

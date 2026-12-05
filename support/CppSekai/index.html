@@ -165,11 +165,6 @@
                     <a class="btn btn-ghost btn-lg" href="https://github.com/BSOD-MEMZ/CppSekai" target="_blank"
                         rel="noopener">GitHub 源码</a>
                 </div>
-                <ul class="hero-facts">
-                    <li>免安装</li>
-                    <li>整包 6.9 MB</li>
-                    <li>Windows 7 SP1+</li>
-                </ul>
                 <figure class="hero-figure">
                     <img src="assets/play.webp" alt="CppSekai 演奏界面：三角舞台、音符与 COMBO 计数" width="1282"
                         height="752" fetchpriority="high">
@@ -236,7 +231,8 @@
                         <p>一台机器也能在班上和同学拼机。</p>
                         <ul class="points">
                             <li><b>同机多人。</b>启用多人游玩，有几个人就开几个窗口。</li>
-                            <li><b>共享内存总线。</b>各窗口共用同一条曲目时间轴，实测窗口间偏差 <span class="num">中位 3.4 ms</span>，听感上就是同一台机。</li>
+                            <li><b>共享内存总线。</b>各窗口共用同一条曲目时间轴，窗口间偏差 <span class="num">中位 3.4 ms</span>。</li>
+                            <li><b>智能处理多窗口多指输入。</b>不用担心多窗口同时触摸互相抢焦点。</li>
                         </ul>
                     </div>
                 </div>
@@ -273,44 +269,6 @@
                             <div class="figure-item"><strong>40/90/140</strong><span>官方判定窗口 ms</span></div>
                             <div class="figure-item"><strong>5 类</strong><span>音符全支持</span></div>
                             <div class="figure-item"><strong>1:1</strong><span>结算与选曲</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="chapter chapter-d" id="desktop">
-            <span class="kira kira-b" aria-hidden="true"></span>
-            <span class="note chapter-note" aria-hidden="true"><img src="assets/deco/note-4.png" alt=""></span>
-            <div class="shell">
-                <div class="chapter-head">
-                    <p class="tag">系统集成</p>
-                    <h2 class="brush brush-d">Windows</h2>
-                    <span class="staff staff-d" aria-hidden="true"></span>
-                    <span class="chapter-kicker">这是个真正的 Win32 程序。</span>
-                </div>
-                <div class="chapter-grid flip">
-                    <div class="chapter-media">
-                        <div class="stack">
-                            <figure>
-                                <img src="assets/CppSekai_opacity2.png" alt="CppSekai 的选曲界面，作为一个带边框的普通 Windows 窗口运行"
-                                    loading="lazy" width="1413" height="837">
-                            </figure>
-                        </div>
-                    </div>
-                    <div class="chapter-text">
-                        <ul class="points">
-                            <li><b>原生菜单栏。</b>设置里打开，窗口就挂上真正的 Win32 菜单：文件 / 编辑 / 视图 / 帮助，Alt 加字母直接选。</li>
-                            <li><b>双击 .sus 就能开打。</b>关联一次之后，在资源管理器里双击任意谱面文件，直接进那首歌。</li>
-                            <li><b>任务栏那一套。</b>图标上跑演奏进度，右键跳转列表里放着最近打的十首和收藏。</li>
-                            <li><b>谱面拖进来就播。</b>在选曲界面把 .sus 拖进窗口，列表立刻切到那一首。</li>
-                            <li><b>媒体键和防屏保。</b>键盘上那颗播放 / 暂停、上一首、下一首都能用；窗口不最小化，屏幕就不会在你打歌的时候黑掉。</li>
-                            <li><b>没显卡也进得去。</b>机器只有基本显示适配器的时候，下载页上还有一份软解包兜底（不过那玩意儿慢，能不用就别用）。</li>
-                        </ul>
-                        <div class="figures">
-                            <div class="figure-item"><strong>4 条</strong><span>原生 Win32 菜单</span></div>
-                            <div class="figure-item"><strong>.sus</strong><span>文件扩展关联</span></div>
-                            <div class="figure-item"><strong>10 首</strong><span>任务栏最近播放</span></div>
                         </div>
                     </div>
                 </div>
@@ -357,20 +315,15 @@
                 <div class="gallery-grid">
                     <figure class="shot tilt-l">
                         <img src="assets/play.webp" alt="演奏界面" loading="lazy" width="1282" height="752">
-                        <figcaption>演奏中 · 12 轨三角舞台</figcaption>
+                        <figcaption>演出</figcaption>
                     </figure>
                     <figure class="shot tilt-r">
                         <img src="assets/songselect.webp" alt="选曲界面" loading="lazy" width="1366" height="768">
-                        <figcaption>选曲 · 卡面与难度配色</figcaption>
+                        <figcaption>选曲</figcaption>
                     </figure>
                     <figure class="shot tilt-r">
                         <img src="assets/result.webp" alt="结算界面" loading="lazy" width="1366" height="768">
-                        <figcaption>结算 · 等级评价与 EXP</figcaption>
-                    </figure>
-                    <figure class="shot tilt-l">
-                        <img src="assets/aero.webp" alt="Windows 7 全局 Aero 下的窗口" loading="lazy" width="1400"
-                            height="788">
-                        <figcaption>Win7 · 全局 Aero 毛玻璃</figcaption>
+                        <figcaption>结算</figcaption>
                     </figure>
                 </div>
             </div>
@@ -381,32 +334,13 @@
             <span class="note chapter-note" aria-hidden="true"><img src="assets/deco/note-4.png" alt=""></span>
             <div class="shell dl-band-in">
                 <div>
-                    <p class="tag">开始玩</p>
-                    <span class="staff staff-d" aria-hidden="true"></span>
-                    <h2>一个压缩包，解压就能打</h2>
-                    <p>解压就完事，不用装、不用注册、也不要管理员权限。仓库不带谱面和音频，进去先用附带的
-                        <code>chartdl.exe</code> 把想打的曲子下下来。</p>
-                    <p>Windows 7 SP1 及以上都能跑。Win10 往上开箱即用，Win7 得自己装一次
-                        UCRT / VC++ 2015-2022 运行库。</p>
+
+                    <h2>准备好的话就开始吧</h2>
                     <div class="dl-band-actions">
                         <a class="btn btn-accent btn-lg" href="download.html">去下载页</a>
                         <a class="btn btn-ghost btn-lg" href="https://github.com/BSOD-MEMZ/CppSekai/releases"
                             target="_blank" rel="noopener">全部发行版</a>
                     </div>
-                </div>
-                <div class="dl-spec">
-                    <dl>
-                        <dt>最新版本</dt>
-                        <dd data-rel-ver>读取中</dd>
-                        <dt>发行日期</dt>
-                        <dd data-rel-date>读取中</dd>
-                        <dt>文件体积</dt>
-                        <dd data-rel-size>读取中</dd>
-                        <dt>平台</dt>
-                        <dd>Windows 7 SP1 及以上</dd>
-                        <dt>许可</dt>
-                        <dd>AGPL-3.0-only · 免费</dd>
-                    </dl>
                 </div>
             </div>
         </section>
@@ -425,10 +359,7 @@
                     <span>CppSekai</span>
                 </div>
                 <p class="foot-note">
-                    免费、开源，也不赚钱。代码是 <b>AGPL-3.0-only</b>；谱面核心和渲染布局来自上游
-                    <a href="https://github.com/watagashi-uni/sekai-mmw-preview-web" target="_blank"
-                        rel="noopener">sekai-mmw-preview-web</a>，再上游是 MikuMikuWorld。
-                </p>
+                    专为班级希沃设计的PJSK模拟器</p>
                 <p class="foot-note dim">
                     本项目与 SEGA、Colorful Palette 及《初音未来：缤纷舞台》官方没有任何关系；相关素材版权归官方所有，仅限本地学习与练习使用。如有侵权请联系移除。
                 </p>
