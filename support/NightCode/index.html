@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightCode — 只有 31.5 MB 的 Windows 原生代码编辑器</title>
+    <meta name="description" content="NightCode 是一个 Windows 原生代码编辑器：纯 Win32 + Scintilla + Direct2D，没有 Electron、Chromium、Qt 和 .NET。空载约占 31.5 MB 内存，界面和快捷键照 VS Code 1.104 做，内置 KanadeAI 编程助手。">
+    <meta name="theme-color" content="#EBEBF2">
+    <meta property="og:title" content="NightCode — 只有 31.5 MB 的 Windows 原生代码编辑器">
+    <meta property="og:description" content="纯 Win32 + Scintilla + Direct2D。没有 Electron，没有 Chromium，没有 Qt，没有 .NET。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="assets/hero-fog.webp" fetchpriority="high">
+    <script>document.documentElement.className = 'js';</script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a class="skip" href="#main">跳到正文</a>
+
+    <!-- ───────────────────────────── 导航 ───────────────────────────── -->
+    <header class="nav" id="nav">
+        <div class="nav__inner">
+            <a class="nav__brand" href="#top" aria-label="NightCode，回到顶部">
+                <img src="assets/logo.svg" alt="" width="28" height="28">
+                <span>NightCode</span>
+            </a>
+            <nav class="nav__links" id="navLinks" aria-label="页面小节">
+                <a href="#memory">占用</a>
+                <a href="#features">能力</a>
+                <a href="#story">来历</a>
+                <a href="#kanade">KanadeAI</a>
+                <a href="#build">构建</a>
+            </nav>
+            <div class="nav__actions">
+                <a class="nav__github" href="https://github.com/BSOD-MEMZ/nightcode" data-github>GitHub</a>
+                <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- ───────────────────────────── 首屏 ───────────────────────────── -->
+        <section class="hero" id="top" aria-labelledby="heroTitle">
+            <div class="hero__bg" aria-hidden="true"></div>
+            <div class="hero__veil" aria-hidden="true"></div>
+
+            <div class="hero__inner">
+                <p class="hero__tag" data-reveal style="--i:0">
+                    <img src="assets/logo.svg" alt="" width="18" height="18">
+                    Windows 原生代码编辑器
+                </p>
+                <h1 class="hero__title" id="heroTitle" data-reveal style="--i:1">
+                    VS Code 的手感，<br>
+                    只有 <em>31.5 MB</em> 的体重。
+                </h1>
+
+                <div class="hero__grid">
+                    <div class="hero__text" data-reveal style="--i:2">
+                        <p class="hero__lead">
+                            纯 Win32 + Scintilla + Direct2D。<br>
+                            没有 Electron，没有 Chromium，没有 Qt，没有 .NET。<br>
+                            编译出来就是一个可执行文件。
+                        </p>
+                        <div class="hero__actions">
+                            <a class="btn btn--primary" href="https://github.com/BSOD-MEMZ/nightcode" data-download data-github>
+                                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-download-label>去 GitHub 获取</span>
+                            </a>
+                            <a class="btn btn--ghost" href="#features">看它能做什么</a>
+                        </div>
+                        <p class="hero__note">还没有发布安装包，源码和构建脚本都在仓库里。</p>
+                        <p class="hand hero__hand" aria-hidden="true"><span class="wide">右边这个窗口是真的，可以直接打字</span><span class="narrow">下面这个窗口是真的，可以直接打字</span></p>
+                    </div>
+
+                    <div class="hero__editor" data-reveal style="--i:3">
+                        <!-- NightCode 窗口：按 1.104 的度量搭的演示，不是截图 -->
+                        <div class="ncx" id="ncx" data-theme="dark-plus">
+                            <div class="ncx__title">
+                                <img class="ncx__appicon" src="assets/logo.svg" alt="" width="16" height="16">
+                                <ul class="ncx__menus" aria-hidden="true">
+                                    <li>文件(F)</li>
+                                    <li>编辑(E)</li>
+                                    <li>选择(S)</li>
+                                    <li>视图(V)</li>
+                                    <li>转到(G)</li>
+                                    <li>终端(T)</li>
+                                    <li>帮助(H)</li>
+                                </ul>
+                                <div class="ncx__center" aria-hidden="true"><span id="ncxTitle">demo.cpp — NightCode</span></div>
+                                <div class="ncx__caption" aria-hidden="true">
+                                    <span><img src="assets/icons/caption-minimize-active-16.png" alt="" width="16" height="16"></span>
+                                    <span><img src="assets/icons/caption-maximize-active-16.png" alt="" width="16" height="16"></span>
+                                    <span><img src="assets/icons/caption-close-active-16.png" alt="" width="16" height="16"></span>
+                                </div>
+                            </div>
+
+                            <div class="ncx__body">
+                                <div class="ncx__activity" aria-hidden="true">
+                                    <span class="is-active"><img src="assets/icons/files-active-32.png" alt="" width="24" height="24"></span>
+                                    <span><img src="assets/icons/search-normal-32.png" alt="" width="24" height="24"></span>
+                                    <span><img src="assets/icons/scm-normal-32.png" alt="" width="24" height="24"></span>
+                                    <span><img src="assets/icons/chat-sparkle-normal-32.png" alt="" width="24" height="24"></span>
+                                    <span class="ncx__activity-bottom"><img src="assets/icons/settings-normal-32.png" alt="" width="24" height="24"></span>
+                                </div>
+
+                                <div class="ncx__side" aria-hidden="true">
+                                    <div class="ncx__side-title">EXPLORER</div>
+                                    <div class="ncx__side-head"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><span>NIGHTCODE</span></div>
+                                    <div class="ncx__tree">
+                                        <div class="ncx__row" style="--d:1"><img class="tw" src="assets/icons/chevron-down-normal-16.png" alt=""><img src="assets/icons/folder-opened-normal-16.png" alt=""><span>src</span></div>
+                                        <div class="ncx__row" style="--d:2"><img class="ic" src="assets/icons/seti-_cpp_1-normal-16.png" alt=""><span>main.cpp</span></div>
+                                        <div class="ncx__row" style="--d:2"><img class="ic" src="assets/icons/seti-_cpp_1-normal-16.png" alt=""><span>theme.cpp</span></div>
+                                        <div class="ncx__row" style="--d:2"><img class="ic" src="assets/icons/seti-_cpp_1-normal-16.png" alt=""><span>ai.cpp</span></div>
+                                        <div class="ncx__row" style="--d:2"><img class="ic" src="assets/icons/seti-_cpp_1-normal-16.png" alt=""><span>lsp.cpp</span></div>
+                                        <div class="ncx__row" style="--d:2"><img class="ic" src="assets/icons/seti-_cpp_1-normal-16.png" alt=""><span>terminalpanel.cpp</span></div>
+                                        <div class="ncx__row" style="--d:1"><img class="tw" src="assets/icons/chevron-down-normal-16.png" alt=""><img src="assets/icons/folder-opened-normal-16.png" alt=""><span>themes</span></div>
+                                        <div class="ncx__row" style="--d:2"><img class="ic" src="assets/icons/seti-_json-normal-16.png" alt=""><span>tokens.json</span></div>
+                                        <div class="ncx__row" style="--d:2"><img class="ic" src="assets/icons/seti-_json-normal-16.png" alt=""><span>dark_plus.json</span></div>
+                                        <div class="ncx__row" style="--d:1"><img class="tw" src="assets/icons/chevron-down-normal-16.png" alt=""><img src="assets/icons/folder-opened-normal-16.png" alt=""><span>samples</span></div>
+                                        <div class="ncx__row is-active" style="--d:2"><img class="ic" src="assets/icons/seti-_cpp_1-normal-16.png" alt=""><span>demo.cpp</span></div>
+                                        <div class="ncx__row" style="--d:1"><img class="tw" src="assets/icons/chevron-right-normal-16.png" alt=""><img src="assets/icons/folder-normal-16.png" alt=""><span>docs</span></div>
+                                        <div class="ncx__row" style="--d:1"><img class="tw" src="assets/icons/chevron-right-normal-16.png" alt=""><img src="assets/icons/folder-normal-16.png" alt=""><span>tests</span></div>
+                                        <div class="ncx__row" style="--d:1"><img class="ic" src="assets/icons/seti-_windows-normal-16.png" alt=""><span>build.ps1</span></div>
+                                        <div class="ncx__row" style="--d:1"><img class="ic" src="assets/icons/seti-_markdown-normal-16.png" alt=""><span>README.md</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="ncx__main">
+                                    <div class="ncx__tabs" role="tablist" aria-label="打开的文件">
+                                        <button class="ncx__tab is-active" type="button" role="tab" aria-selected="true" data-file="demo.cpp">
+                                            <img src="assets/icons/seti-_cpp_1-normal-16.png" alt="" width="16" height="16"><span>demo.cpp</span><img class="x" src="assets/icons/close-normal-16.png" alt="" width="16" height="16">
+                                        </button>
+                                        <button class="ncx__tab" type="button" role="tab" aria-selected="false" data-file="theme.cpp">
+                                            <img src="assets/icons/seti-_cpp_1-normal-16.png" alt="" width="16" height="16"><span>theme.cpp</span><img class="x" src="assets/icons/close-normal-16.png" alt="" width="16" height="16">
+                                        </button>
+                                        <button class="ncx__tab" type="button" role="tab" aria-selected="false" data-file="kanade.md">
+                                            <img src="assets/icons/seti-_markdown-normal-16.png" alt="" width="16" height="16"><span>kanade.md</span><img class="x" src="assets/icons/close-normal-16.png" alt="" width="16" height="16">
+                                        </button>
+                                    </div>
+
+                                    <div class="ncx__editor">
+                                        <div class="ncx__code" id="ncxCode">
+                                            <div class="ncx__active" id="ncxActive" aria-hidden="true"></div>
+                                            <textarea class="ncx__input" id="ncxInput" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="NightCode 演示编辑器，可以直接在这里输入代码"></textarea>
+                                            <pre class="ncx__hl" id="ncxHl" aria-hidden="true"><code>// NightCode prototype: theme + lexer + autocomplete demo
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+namespace demo {
+
+struct Point {
+    int x = 0;
+    int y = 0;
+};
+
+// Adds two points; returns a new value.
+Point add(const Point&amp; a, const Point&amp; b) {
+    Point result;
+    result.x = a.x + b.x;
+    result.y = a.y + b.y;
+    return result;
+}
+
+int main() {
+    std::vector&lt;Point&gt; points{{1, 2}, {3, 4}};
+    Point sum = add(points[0], points[1]);
+    const char* label = "sum";
+    return sum.x + sum.y;
+}
+
+}  // namespace demo</code></pre>
+                                            <div class="ncx__scroll" id="ncxScroll" aria-hidden="true"><i id="ncxThumb"></i></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="ncx__panel" aria-hidden="true">
+                                        <div class="ncx__panel-title">
+                                            <span class="ncx__ptab"><img src="assets/icons/warning-normal-16.png" alt="" width="16" height="16">问题</span>
+                                            <span class="ncx__ptab"><img src="assets/icons/output-normal-16.png" alt="" width="16" height="16">输出</span>
+                                            <span class="ncx__ptab"><img src="assets/icons/debug-console-normal-16.png" alt="" width="16" height="16">调试控制台</span>
+                                            <span class="ncx__ptab is-active"><img src="assets/icons/terminal-active-16.png" alt="" width="16" height="16">终端</span>
+                                            <span class="ncx__ptab"><img src="assets/icons/plug-normal-16.png" alt="" width="16" height="16">端口</span>
+                                            <span class="ncx__panel-actions"><img src="assets/icons/plus-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/trash-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/screen-full-normal-16.png" alt="" width="16" height="16"></span>
+                                        </div>
+                                        <div class="ncx__terminal">
+                                            <div><span class="ps">PS D:\Dev\nightcode&gt;</span> .\build.ps1</div>
+                                            <div class="dim">Compiling 51 sources -&gt; D:\Dev\nightcode\build\NightCode.exe</div>
+                                            <div class="dim">Built NightCode.exe (6,711 KB)</div>
+                                            <div><span class="ps">PS D:\Dev\nightcode&gt;</span> <i class="ncx__caret"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ncx__status" aria-hidden="true">
+                                <span class="ncx__st"><img src="assets/icons/git-branch-active-16.png" alt="" width="14" height="14">master</span>
+                                <span class="ncx__st"><img src="assets/icons/sync-active-16.png" alt="" width="14" height="14"></span>
+                                <span class="ncx__st"><img src="assets/icons/error-normal-16.png" alt="" width="14" height="14">0</span>
+                                <span class="ncx__st"><img src="assets/icons/warning-normal-16.png" alt="" width="14" height="14">0</span>
+                                <span class="ncx__st ncx__st--grow"></span>
+                                <span class="ncx__st" id="ncxPos">行 1，列 1</span>
+                                <span class="ncx__st">空格: 4</span>
+                                <span class="ncx__st">UTF-8</span>
+                                <span class="ncx__st">CRLF</span>
+                                <span class="ncx__st" id="ncxLang">C++</span>
+                                <span class="ncx__st ncx__st--mem">空闲 31.5 MB</span>
+                            </div>
+                        </div>
+
+                        <div class="themes" role="group" aria-label="切换演示窗口的主题">
+                            <span class="themes__label">主题</span>
+                            <div class="themes__list" id="themeList"></div>
+                            <span class="themes__hint">读的是仓库里那五份 VS Code 主题 JSON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───────────────────────────── 占用 ───────────────────────────── -->
+        <section class="section memory" id="memory" aria-labelledby="memoryTitle">
+            <div class="wrap">
+                <header class="sec-head" data-reveal>
+                    <h2 id="memoryTitle">它到底占多少</h2>
+                    <p>在一台 4 GB 内存的 Windows 10 上量的。任务管理器的「内存」列显示的是私有工作集，下面的大数字也是。</p>
+                </header>
+
+                <div class="memory__grid" data-reveal>
+                    <div class="memory__read">
+                        <div class="seg" role="group" aria-label="选择测量场景" id="memSeg">
+                            <button type="button" class="seg__btn is-active" aria-pressed="true" data-state="idle">空载</button>
+                            <button type="button" class="seg__btn" aria-pressed="false" data-state="term">两个终端 + clangd</button>
+                            <button type="button" class="seg__btn" aria-pressed="false" data-state="big">打开 50 MB 的文件</button>
+                        </div>
+                        <p class="memory__num"><output id="memNum" for="memSeg">31.5</output><span class="unit">MB</span></p>
+                        <p class="memory__label" id="memLabel">私有工作集</p>
+                        <p class="memory__desc" id="memDesc">总工作集 56.5 MB，其中约 25 MB 是和系统 DLL 共享的页面，不算在私有工作集里。</p>
+                    </div>
+
+                    <div class="memory__cells">
+                        <div class="cells" id="memCells" aria-hidden="true"></div>
+                        <ul class="cells__legend" aria-hidden="true">
+                            <li><i class="k-private"></i>私有工作集</li>
+                            <li><i class="k-shared"></i>共享页面</li>
+                            <li><i class="k-empty"></i>空着</li>
+                        </ul>
+                        <p class="cells__note">一格 1 MB。</p>
+                    </div>
+                </div>
+
+                <ul class="facts" data-reveal>
+                    <li><strong>7 ms</strong><span>重绘整个外壳。60 帧的预算是 16.7 ms。</span></li>
+                    <li><strong>−21 MB</strong><span>设 NIGHTCODE_GDI=1 改用 GDI 画文字，字形略软。</span></li>
+                    <li><strong>1 ms</strong><span>全工作区搜索，3 处命中。8 个线程，UI 线程不等它。</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ───────────────────────────── 能力 ───────────────────────────── -->
+        <section class="section features" id="features" aria-labelledby="featuresTitle">
+            <div class="wrap">
+                <header class="sec-head" data-reveal>
+                    <h2 id="featuresTitle">它能做什么</h2>
+                    <p>界面和快捷键照着 VS Code 1.104 做，上手不用重新学。左边每一项都可以点。</p>
+                </header>
+
+                <div class="stage" data-reveal>
+                    <div class="stage__tabs" role="tablist" aria-label="功能" aria-orientation="vertical" id="stageTabs">
+                        <button class="stage__tab is-active" type="button" role="tab" id="tab-write" aria-controls="panel-write" aria-selected="true">
+                            <span class="stage__glyph">写</span>
+                            <span class="stage__txt"><strong>写代码</strong><small>多光标、括号配对、智能缩进</small></span>
+                        </button>
+                        <button class="stage__tab" type="button" role="tab" id="tab-know" aria-controls="panel-know" aria-selected="false" tabindex="-1">
+                            <span class="stage__glyph">懂</span>
+                            <span class="stage__txt"><strong>懂代码</strong><small>补全、悬停、跳转、重命名</small></span>
+                        </button>
+                        <button class="stage__tab" type="button" role="tab" id="tab-find" aria-controls="panel-find" aria-selected="false" tabindex="-1">
+                            <span class="stage__glyph">找</span>
+                            <span class="stage__txt"><strong>找东西</strong><small>查找替换、全工作区搜索</small></span>
+                        </button>
+                        <button class="stage__tab" type="button" role="tab" id="tab-git" aria-controls="panel-git" aria-selected="false" tabindex="-1">
+                            <span class="stage__glyph">管</span>
+                            <span class="stage__txt"><strong>管版本</strong><small>暂存、提交、推送、提交图</small></span>
+                        </button>
+                        <button class="stage__tab" type="button" role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false" tabindex="-1">
+                            <span class="stage__glyph">跑</span>
+                            <span class="stage__txt"><strong>跑命令</strong><small>多会话终端，回滚里能搜</small></span>
+                        </button>
+                        <button class="stage__tab" type="button" role="tab" id="tab-touch" aria-controls="panel-touch" aria-selected="false" tabindex="-1">
+                            <span class="stage__glyph">触</span>
+                            <span class="stage__txt"><strong>用手指</strong><small>点按、长按、拖动、双指缩放</small></span>
+                        </button>
+                    </div>
+
+                    <div class="stage__panels">
+                        <!-- 写：多光标。六个字段一起从 0 改成 1 -->
+                        <div class="stage__panel ncx is-active" role="tabpanel" id="panel-write" aria-labelledby="tab-write">
+                            <div class="vg vg--write" aria-hidden="true">
+                                <div class="vg__head"><span>demo.cpp</span><span class="vg__dim">6 个光标</span></div>
+                                <div class="vg__body">
+                                    <div class="vg__line"><span class="vg__no">7</span><span class="vg__src"><span class="t-keyword">struct</span> <span class="t-class">Point</span> {</span></div>
+                                    <div class="vg__line"><span class="vg__no">8</span><span class="vg__src">    <span class="t-keyword">int</span> x = <i class="vg__caret"></i><span class="vg__val"><i class="v0">0</i><i class="v1">1</i></span>;</span></div>
+                                    <div class="vg__line"><span class="vg__no">9</span><span class="vg__src">    <span class="t-keyword">int</span> y = <i class="vg__caret"></i><span class="vg__val"><i class="v0">0</i><i class="v1">1</i></span>;</span></div>
+                                    <div class="vg__line"><span class="vg__no">10</span><span class="vg__src">    <span class="t-keyword">int</span> z = <i class="vg__caret"></i><span class="vg__val"><i class="v0">0</i><i class="v1">1</i></span>;</span></div>
+                                    <div class="vg__line"><span class="vg__no">11</span><span class="vg__src">    <span class="t-keyword">int</span> w = <i class="vg__caret"></i><span class="vg__val"><i class="v0">0</i><i class="v1">1</i></span>;</span></div>
+                                    <div class="vg__line"><span class="vg__no">12</span><span class="vg__src">    <span class="t-keyword">int</span> h = <i class="vg__caret"></i><span class="vg__val"><i class="v0">0</i><i class="v1">1</i></span>;</span></div>
+                                    <div class="vg__line"><span class="vg__no">13</span><span class="vg__src">    <span class="t-keyword">int</span> d = <i class="vg__caret"></i><span class="vg__val"><i class="v0">0</i><i class="v1">1</i></span>;</span></div>
+                                    <div class="vg__line"><span class="vg__no">14</span><span class="vg__src">};</span></div>
+                                    <div class="vg__line"><span class="vg__no">15</span><span class="vg__src"></span></div>
+                                    <div class="vg__line"><span class="vg__no">16</span><span class="vg__src"><span class="t-comment">// Adds two points; returns a new value.</span></span></div>
+                                    <div class="vg__line"><span class="vg__no">17</span><span class="vg__src"><span class="t-class">Point</span> <span class="t-function">add</span>(<span class="t-keyword">const</span> <span class="t-class">Point</span>&amp; a, <span class="t-keyword">const</span> <span class="t-class">Point</span>&amp; b) {</span></div>
+                                    <div class="vg__line"><span class="vg__no">18</span><span class="vg__src">    <span class="t-class">Point</span> result;</span></div>
+                                    <div class="vg__line"><span class="vg__no">19</span><span class="vg__src">    result.x = a.x + b.x;</span></div>
+                                </div>
+                            </div>
+                            <p class="stage__cap"><span class="keys"><kbd>Ctrl</kbd><kbd>D</kbd></span>选中下一个相同的词，六处一起改。括号和引号自动配对，回车跟着上一行缩进。</p>
+                        </div>
+
+                        <!-- 懂：补全 -->
+                        <div class="stage__panel ncx" role="tabpanel" id="panel-know" aria-labelledby="tab-know" hidden>
+                            <div class="vg vg--know" aria-hidden="true">
+                                <div class="vg__head"><span>demo.cpp</span><span class="vg__dim">clangd</span></div>
+                                <div class="vg__body">
+                                    <div class="vg__line"><span class="vg__no">20</span><span class="vg__src"><span class="t-keyword">int</span> <span class="t-function">main</span>() {</span></div>
+                                    <div class="vg__line"><span class="vg__no">21</span><span class="vg__src">    std::<span class="t-type">vector</span>&lt;<span class="t-class">Point</span>&gt; points{{<span class="t-number">1</span>, <span class="t-number">2</span>}, {<span class="t-number">3</span>, <span class="t-number">4</span>}};</span></div>
+                                    <div class="vg__line"><span class="vg__no">22</span><span class="vg__src">    <span class="t-class">Point</span> sum = <span class="vg__type" style="--type: vg-type-a; --n: 2">ad</span><i class="vg__caret"></i><span class="vg__rest">d(points[0], points[1]);</span><i class="vg__caret vg__caret--end"></i><span class="vg__anchor"><span class="vg__suggest"><span class="vg__srow is-sel"><i class="ico">ƒ</i><span class="lbl"><b>ad</b>d</span><span class="det">Point(const Point&amp;, const Point&amp;)</span></span><span class="vg__srow"><i class="ico">v</i><span class="lbl"><b>ad</b>dress</span><span class="det">const char*</span></span><span class="vg__srow"><i class="ico">v</i><span class="lbl"><b>ad</b>d_const</span><span class="det">int</span></span><span class="vg__srow"><i class="ico">v</i><span class="lbl"><b>ad</b>jacent_difference</span><span class="det">std::vector&lt;int&gt;</span></span></span></span></span></div>
+                                    <div class="vg__line"><span class="vg__no">23</span><span class="vg__src">    <span class="t-keyword">const char</span>* label = <span class="t-string">"sum"</span>;</span></div>
+                                    <div class="vg__line"><span class="vg__no">24</span><span class="vg__src">    <span class="t-keyword">return</span> sum.x + sum.y;</span></div>
+                                    <div class="vg__line"><span class="vg__no">25</span><span class="vg__src">}</span></div>
+                                    <div class="vg__line"><span class="vg__no">26</span><span class="vg__src"></span></div>
+                                    <div class="vg__line"><span class="vg__no">27</span><span class="vg__src">}  <span class="t-comment">// namespace demo</span></span></div>
+                                </div>
+                            </div>
+                            <p class="stage__cap"><span class="keys"><kbd>Ctrl</kbd><kbd>Space</kbd></span>语言服务器在跑就用它的语义结果，没有就退回文档里的词和关键字。<span class="keys"><kbd>F12</kbd></span>跳转，<span class="keys"><kbd>F2</kbd></span>重命名。</p>
+                        </div>
+
+                        <!-- 找：全工作区搜索，命中的行都是仓库里的原文 -->
+                        <div class="stage__panel ncx" role="tabpanel" id="panel-find" aria-labelledby="tab-find" hidden>
+                            <div class="vg vg--find" aria-hidden="true">
+                                <div class="vg__head"><span>SEARCH</span><span class="vg__dim">工作区</span></div>
+                                <div class="vg__body">
+                                    <div class="vg__sbox"><img src="assets/icons/search-normal-16.png" alt="" width="16" height="16"><span class="vg__type" style="--type: vg-type-b; --n: 5">theme</span><span class="vg__tog">Aa</span><span class="vg__tog">ab</span><span class="vg__tog">.*</span></div>
+                                    <div class="vg__sinfo vg__appear" style="--in: vg-in-24">5 个结果，3 个文件</div>
+                                    <div class="vg__file vg__appear" style="--in: vg-in-28"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_cpp_1-normal-16.png" alt="" width="16" height="16"><span>theme.cpp</span><i class="vg__badge">2</i></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-31"><span class="vg__no">2</span><span><span class="t-preprocessor">#include</span> <span class="t-string">"<mark>theme</mark>.hpp"</span></span></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-34"><span class="vg__no">474</span><span class="t-comment">// VS Code <mark>theme</mark> files may chain through `include`.</span></div>
+                                    <div class="vg__file vg__appear" style="--in: vg-in-37"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_json-normal-16.png" alt="" width="16" height="16"><span>tokens.json</span><i class="vg__badge">1</i></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-40"><span class="vg__no">106</span><span>    <span class="t-string">"source"</span>: <span class="t-string">"src/vs/platform/<mark>theme</mark>/common/baseSizes.ts"</span> },</span></div>
+                                    <div class="vg__file vg__appear" style="--in: vg-in-43"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_cpp_1-normal-16.png" alt="" width="16" height="16"><span>main.cpp</span><i class="vg__badge">2</i></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-46"><span class="vg__no">132</span><span>nc::<span class="t-class">Theme</span> g_<mark>theme</mark>;</span></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-49"><span class="vg__no">2166</span><span>    <span class="t-keyword">const</span> nc::<span class="t-class">TokenStyle</span> &amp;t = g_<mark>theme</mark>.token(role);</span></div>
+                                </div>
+                            </div>
+                            <p class="stage__cap"><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F</kbd></span>全工作区搜索：8 个线程加 mmap，UI 线程不等它。结果按文件分组，命中处高亮。</p>
+                        </div>
+
+                        <!-- 管：提交图，哈希和标题都是 git log 里的原文 -->
+                        <div class="stage__panel ncx" role="tabpanel" id="panel-git" aria-labelledby="tab-git" hidden>
+                            <div class="vg vg--git" aria-hidden="true">
+                                <div class="vg__head"><span>GRAPH</span><span class="vg__dim">master</span></div>
+                                <div class="vg__body">
+                                    <div class="vg__commit"><span class="vg__msg">Message (Ctrl+Enter to commit)</span><span class="vg__btn">Commit</span></div>
+                                    <div class="vg__graph">
+                                        <svg class="vg__lanes" width="24" height="176" viewBox="0 0 24 176" aria-hidden="true">
+                                            <path class="lane" d="M12 11V165" />
+                                            <circle class="node head vg__appear" style="--in: vg-in-3" cx="12" cy="11" r="4" />
+                                            <circle class="node vg__appear" style="--in: vg-in-6" cx="12" cy="33" r="4" />
+                                            <circle class="node vg__appear" style="--in: vg-in-9" cx="12" cy="55" r="4" />
+                                            <circle class="node vg__appear" style="--in: vg-in-12" cx="12" cy="77" r="4" />
+                                            <circle class="node vg__appear" style="--in: vg-in-15" cx="12" cy="99" r="4" />
+                                            <circle class="node vg__appear" style="--in: vg-in-18" cx="12" cy="121" r="4" />
+                                            <circle class="node vg__appear" style="--in: vg-in-21" cx="12" cy="143" r="4" />
+                                            <circle class="node vg__appear" style="--in: vg-in-24" cx="12" cy="165" r="4" />
+                                        </svg>
+                                        <ol class="vg__rows">
+                                            <li class="vg__appear" style="--in: vg-in-3"><code>5e92020</code><span>docs: close the wiring audit</span><i class="vg__ref">master</i><i class="vg__ref vg__ref--remote">origin/master</i></li>
+                                            <li class="vg__appear" style="--in: vg-in-6"><code>67cf5a9</code><span>theme: delete the last 13 decorative tokens</span></li>
+                                            <li class="vg__appear" style="--in: vg-in-9"><code>2301e0b</code><span>docs: point AGENTS at docs/wiring-audit.md</span></li>
+                                            <li class="vg__appear" style="--in: vg-in-12"><code>2d794fe</code><span>docs: record the wiring audit</span></li>
+                                            <li class="vg__appear" style="--in: vg-in-15"><code>18ed457</code><span>theme: remove five tokens GDI cannot express</span></li>
+                                            <li class="vg__appear" style="--in: vg-in-18"><code>d10dbf4</code><span>minimap: read minimapCharWidth</span></li>
+                                            <li class="vg__appear" style="--in: vg-in-21"><code>b64407d</code><span>quickpick: the palette geometry reads the quickInput* tokens</span></li>
+                                            <li class="vg__appear" style="--in: vg-in-24"><code>4a7184e</code><span>welcome: the Start and Recent headings come from the string table</span></li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="stage__cap"><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>G</kbd></span>暂存、提交、推送、拉取都能做；提交图是只读的。GitHub 登录没做，push 走系统的凭据助手。</p>
+                        </div>
+
+                        <!-- 跑：终端 -->
+                        <div class="stage__panel ncx" role="tabpanel" id="panel-run" aria-labelledby="tab-run" hidden>
+                            <div class="vg vg--run" aria-hidden="true">
+                                <div class="vg__head"><span>终端</span><span class="vg__dim">2 个会话</span></div>
+                                <div class="vg__body">
+                                    <div class="vg__sessions">
+                                        <span class="is-active"><img src="assets/icons/terminal-cmd-normal-16.png" alt="" width="16" height="16">cmd</span>
+                                        <span><img src="assets/icons/terminal-cmd-normal-16.png" alt="" width="16" height="16">cmd</span>
+                                    </div>
+                                    <div class="vg__term">
+                                        <div><span class="ps">PS D:\Dev\nightcode&gt;</span> <span class="vg__type" style="--type: vg-type-c; --n: 11">.\build.ps1</span></div>
+                                        <div class="vg__out vg__appear" style="--in: vg-in-20">Built NightCode.exe (6,711 KB)</div>
+                                        <div class="vg__appear" style="--in: vg-in-25"><span class="ps">PS D:\Dev\nightcode&gt;</span> <span class="vg__type" style="--type: vg-type-d; --n: 20">git log --oneline -3</span></div>
+                                        <div class="vg__out vg__appear" style="--in: vg-in-55">5e92020 docs: close the wiring audit (all three scans at zero)</div>
+                                        <div class="vg__out vg__appear" style="--in: vg-in-58">67cf5a9 theme: delete the last 13 decorative tokens</div>
+                                        <div class="vg__out vg__appear" style="--in: vg-in-61">2301e0b docs: point AGENTS at docs/wiring-audit.md</div>
+                                        <div class="vg__appear" style="--in: vg-in-66"><span class="ps">PS D:\Dev\nightcode&gt;</span> <i class="ncx__caret"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="stage__cap"><span class="keys"><kbd>Ctrl</kbd><kbd>`</kbd></span>开关终端，<span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>`</kbd></span>新建会话。ConPTY、UTF-8、1000 行回滚，Ctrl+F 能在回滚里找。</p>
+                        </div>
+
+                        <!-- 触：手势 -->
+                        <div class="stage__panel ncx" role="tabpanel" id="panel-touch" aria-labelledby="tab-touch" hidden>
+                            <div class="vg vg--touch" aria-hidden="true">
+                                <div class="vg__head"><span>demo.cpp</span><span class="vg__dim">触摸屏</span></div>
+                                <div class="vg__body">
+                                    <div class="vg__viewport">
+                                        <div class="vg__scrollcode">
+                                            <div class="vg__line"><span class="vg__no">12</span><span class="vg__src"><span class="t-comment">// Adds two points; returns a new value.</span></span></div>
+                                            <div class="vg__line"><span class="vg__no">13</span><span class="vg__src"><span class="t-class">Point</span> <span class="t-function">add</span>(<span class="t-keyword">const</span> <span class="t-class">Point</span>&amp; a, <span class="t-keyword">const</span> <span class="t-class">Point</span>&amp; b) {</span></div>
+                                            <div class="vg__line"><span class="vg__no">14</span><span class="vg__src">    <span class="t-class">Point</span> result;</span></div>
+                                            <div class="vg__line"><span class="vg__no">15</span><span class="vg__src">    result.x = a.x + b.x;</span></div>
+                                            <div class="vg__line"><span class="vg__no">16</span><span class="vg__src">    result.y = a.y + b.y;</span></div>
+                                            <div class="vg__line"><span class="vg__no">17</span><span class="vg__src">    <span class="t-keyword">return</span> result;</span></div>
+                                            <div class="vg__line"><span class="vg__no">18</span><span class="vg__src">}</span></div>
+                                            <div class="vg__line"><span class="vg__no">19</span><span class="vg__src"></span></div>
+                                            <div class="vg__line"><span class="vg__no">20</span><span class="vg__src"><span class="t-keyword">int</span> <span class="t-function">main</span>() {</span></div>
+                                            <div class="vg__line"><span class="vg__no">21</span><span class="vg__src">    std::<span class="t-type">vector</span>&lt;<span class="t-class">Point</span>&gt; points{{<span class="t-number">1</span>, <span class="t-number">2</span>}, {<span class="t-number">3</span>, <span class="t-number">4</span>}};</span></div>
+                                            <div class="vg__line"><span class="vg__no">22</span><span class="vg__src">    <span class="t-class">Point</span> sum = <span class="t-function">add</span>(points[<span class="t-number">0</span>], points[<span class="t-number">1</span>]);</span></div>
+                                        </div>
+                                        <i class="vg__finger vg__finger--a"></i>
+                                        <i class="vg__finger vg__finger--b"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="stage__cap">点按、长按 700 毫秒出右键菜单、拖动滚动带惯性、双指缩放字号。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="more" data-reveal>
+                    <h3>还有</h3>
+                    <ul>
+                        <li>十六进制查看器</li>
+                        <li>图片查看器</li>
+                        <li>Markdown 预览与编辑器</li>
+                        <li>命令面板</li>
+                        <li>30 种语言模式</li>
+                        <li>最小地图</li>
+                        <li>设置（JSONC）</li>
+                        <li>编码与换行切换</li>
+                        <li>任意 VS Code 主题 JSON</li>
+                        <li>超过 20 MB 的文件自动关掉语法分析</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───────────────────────────── 来历 ───────────────────────────── -->
+        <section class="section story" id="story" aria-labelledby="storyTitle">
+            <div class="wrap">
+                <div class="story__grid">
+                    <div class="story__text" data-reveal>
+                        <h2 id="storyTitle">为什么会有 NightCode</h2>
+                        <p class="story__lead">因为开发机只有 4 GB 内存，开个编辑器都要精打细算。</p>
+                        <p>所以它绕开了所有现成的框架：窗口是 Win32 的，文字是 Scintilla 的，外壳是 Direct2D 画的。界面上每一个尺寸、每一个颜色都来自一份 tokens.json，逐条标了出处。</p>
+                        <ul class="stats">
+                            <li><strong>15</strong><span>天</span></li>
+                            <li><strong>108</strong><span>次提交</span></li>
+                            <li><strong>51</strong><span>个源文件</span></li>
+                            <li><strong>5.4</strong><span>万行代码</span></li>
+                        </ul>
+                    </div>
+                    <figure class="shot" data-reveal>
+                        <img src="assets/prototype.png" alt="NightCode 第一版原型的截图：左侧资源管理器，右侧是带语法高亮和自动补全列表的 C++ 代码" width="1180" height="600" loading="lazy" decoding="async">
+                        <figcaption><span class="hand">第一版原型</span>2026.11.28 22:36，第一次提交</figcaption>
+                    </figure>
+                </div>
+
+                <ol class="timeline" data-reveal>
+                    <li><time datetime="2026-11-28">11.28</time><strong>原型跑通</strong><span>自绘外壳、Scintilla、VS Code 主题 JSON、多光标</span></li>
+                    <li><time datetime="2026-11-30">11.30</time><strong>编辑器成形</strong><span>右键菜单、符号导航、重命名、欢迎页</span></li>
+                    <li><time datetime="2026-12-01">12.01</time><strong>接上语言服务器</strong><span>LSP 客户端、设置、主题打包、代码操作</span></li>
+                    <li><time datetime="2026-12-02">12.02</time><strong>搜索、Git、触摸</strong><span>全工作区搜索、提交图与写入侧、触摸手势</span></li>
+                    <li><time datetime="2026-12-05">12.05</time><strong>补全列表重画</strong><span>按 VS Code 的建议组件重做图标和排版</span></li>
+                    <li><time datetime="2026-12-12">12.12</time><strong>KanadeAI 工具循环</strong><span>16 个新工具，接线审计清零</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="dusk" aria-hidden="true"></div>
+
+        <!-- ───────────────────────────── KanadeAI ───────────────────────────── -->
+        <section class="section night kanade" id="kanade" aria-labelledby="kanadeTitle">
+            <div class="kanade__bg" aria-hidden="true"></div>
+            <div class="wrap kanade__grid">
+                <div class="kanade__text" data-reveal>
+                    <h2 id="kanadeTitle">KanadeAI</h2>
+                    <p class="kanade__sub">编辑器右边住着的编程助手。和编辑器跑在同一个进程里，没有 Node，没有 Electron。</p>
+                    <blockquote class="kanade__quote">……你写你的，我在旁边。要我读文件、搜代码、改东西、跑命令都可以；改不改、跑不跑，你说了算。</blockquote>
+
+                    <div class="chat" aria-label="KanadeAI 对话示意">
+                        <div class="chat__me">theme.cpp 里，scope 是怎么映射到 TokenRole 的？</div>
+                        <div class="chat__ai">
+                            <img class="chat__avatar" src="assets/kanade-avatar.webp" alt="" width="36" height="36" loading="lazy" decoding="async">
+                            <div class="chat__body">
+                                <div class="chat__tool"><img src="assets/icons/check-green-16.png" alt="" width="16" height="16">读取 theme.cpp</div>
+                                <div class="chat__tool"><img src="assets/icons/check-green-16.png" alt="" width="16" height="16">搜索 kScopeRules</div>
+                                <p>在 <code>kScopeRules</code> 这张表里，按 scope 前缀从上到下匹配，第一条命中的决定角色。</p>
+                                <p>所以 <code>keyword.operator</code> 排在 <code>keyword</code> 前面，运算符不会被当成关键字。</p>
+                            </div>
+                        </div>
+                        <div class="chat__composer" aria-hidden="true"><span>问点什么…</span><i>工作区修改</i></div>
+                    </div>
+
+                    <ul class="modes">
+                        <li><strong>仅查看</strong><span>只读文件、搜索、看诊断</span></li>
+                        <li><strong>工作区修改</strong><span>每次写文件、跑命令都先问你</span></li>
+                        <li><strong>完全权限</strong><span>不再确认，适合自己的项目</span></li>
+                    </ul>
+                    <p class="kanade__note">23 个工具。DeepSeek、Claude、OpenAI、GLM、Kimi 和自定义接口都能接，密钥只存在本机的 <code>%APPDATA%\NightCode\models.json</code> 里。</p>
+                </div>
+
+                <figure class="kanade__art" data-reveal>
+                    <img src="assets/kanade.webp" alt="五位身穿黑色制服的角色立绘，被裁成 NightCode 标志的形状" width="1108" height="982" loading="lazy" decoding="async">
+                </figure>
+            </div>
+        </section>
+
+        <!-- ───────────────────────────── 还做不到的 ───────────────────────────── -->
+        <section class="section night limits" id="limits" aria-labelledby="limitsTitle">
+            <div class="wrap">
+                <header class="sec-head" data-reveal>
+                    <h2 id="limitsTitle">现在还做不到的</h2>
+                    <p>先说清楚，免得下载完失望。</p>
+                </header>
+                <ul class="limits__list" data-reveal>
+                    <li><strong>没有插件市场</strong><span>扩展架构还在设计文档里。</span></li>
+                    <li><strong>不恢复上次没关的标签页</strong><span>KanadeAI 的会话会恢复，编辑器不会。</span></li>
+                    <li><strong>终端不能分屏</strong><span>「输出」「调试控制台」「端口」三个面板还是空的。</span></li>
+                    <li><strong>语言服务器要自己装</strong><span>而且同一时间只跑一个。</span></li>
+                    <li><strong>没有 GitHub 登录</strong><span>push 和 pull 走系统的凭据助手。</span></li>
+                    <li><strong>代码片段没有 Tab 停靠点</strong><span>补全里的片段按纯文本插入。</span></li>
+                    <li><strong>没有动画</strong><span>重绘是即时的，界面不会缓动。</span></li>
+                    <li><strong>行高比例没生效</strong><span>1.35 的行高写在令牌里，Scintilla 5.6.9 不接受。</span></li>
+                    <li><strong>触摸只覆盖编辑器</strong><span>聊天面板、终端、预览窗和两个查看器还得用鼠标。</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ───────────────────────────── 构建 ───────────────────────────── -->
+        <section class="section night build" id="build" aria-labelledby="buildTitle">
+            <div class="wrap build__grid">
+                <div class="build__text" data-reveal>
+                    <h2 id="buildTitle">四行命令，自己构建</h2>
+                    <p>只要 clang（LLVM-MinGW），不需要 MSVC。C++20，静态链接 UCRT 和 libc++，产物是一个 exe。</p>
+                    <div class="build__links">
+                        <a class="btn btn--lamp" href="https://github.com/BSOD-MEMZ/nightcode" data-github>去 GitHub</a>
+                        <a class="link" href="https://github.com/BSOD-MEMZ/nightcode/blob/master/docs/languages-setup.md">语言服务器安装指南</a>
+                    </div>
+                </div>
+                <div class="build__code" data-reveal>
+                    <div class="cmd">
+                        <div class="cmd__head"><span>PowerShell</span><button type="button" class="cmd__copy" id="copyBtn">复制</button></div>
+                        <pre id="cmdText"><code><span class="c"># clang + UCRT，不需要 MSVC</span>
+winget install MartinStorsjo.LLVM-MinGW.UCRT
+
+<span class="c"># Scintilla + Lexilla 源码，约 3.5 MB</span>
+.\fetch-deps.ps1
+
+<span class="c"># 编辑器静态库，约 1 分钟，有缓存</span>
+.\build-editor.ps1
+
+<span class="c"># NightCode.exe，约 4 秒</span>
+.\build.ps1</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ───────────────────────────── 页脚 ───────────────────────────── -->
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div class="footer__brand">
+                <img src="assets/logo.svg" alt="" width="36" height="36">
+                <div>
+                    <strong>NightCode</strong>
+                    <span>Windows 原生代码编辑器</span>
+                </div>
+            </div>
+            <div class="footer__notes">
+                <p>NightCode 是个人项目，和 Microsoft、Visual Studio Code 没有关系；界面度量参考的是 VS Code 1.104.0。Scintilla 和 Lexilla 以 HPND 许可使用。</p>
+                <p>KanadeAI 的名字和气质来自《世界计划 缤纷舞台！feat. 初音未来》的宵崎奏；角色立绘的版权归其权利方所有。</p>
+            </div>
+            <div class="footer__links">
+                <a href="https://github.com/BSOD-MEMZ/nightcode" data-github>GitHub</a>
+                <a href="../../index.html">xxtsoft.top</a>
+                <a href="#top">回到顶部</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
