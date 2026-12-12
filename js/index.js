@@ -23,6 +23,14 @@ window.xxtArticleData = {
         tags: ["coding", "school"],
         url: "support/CppSekai/index.html"
     },
+    "anagnoraxis-dns-record-propagation": {
+        title: "【外链】改了DNS记录为什么还没生效？",
+        author: "Anagnoraxis",
+        desc: "改完记录，手机和电脑却查到不同地址。先查权威应答，再对照递归缓存与旧 TTL。原文有 AI 协助。",
+        date: "2026年11月22日",
+        tags: ["tutorial"],
+        url: "https://anagnoraxis.com/builds/network-check/dns-record-propagation/"
+    },
     "scanning.html": {
         title: "人是怎么看网页的",
         author: "xxt8582753",
@@ -615,6 +623,7 @@ window.xxtArticleData = {
 
 window.xxtArticleOrder = [
     "cppsekai-web", 
+    "anagnoraxis-dns-record-propagation",
     "scanning.html",
     "fucklibmgr.html",
     "haitangxiangyouji.html",
