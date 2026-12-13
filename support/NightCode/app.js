@@ -61,21 +61,9 @@
             state.block = false;
         }
 
-        if ((m = /^\s*#/.exec(line)) && i === 0) {           // 预处理指令
-            out += m[0];
-            i = m[0].length;
-            var directive = /^[A-Za-z_]+/.exec(line.slice(i));
-            if (directive) {
-                out += span('preprocessor', directive[0]);
-                i += directive[0].length;
-            }
-            var rest = line.slice(i);
-            var comment = rest.indexOf('//');
-            var code = comment < 0 ? rest : rest.slice(0, comment);
-            if (code) out += span('string', code);
-            if (comment >= 0) out += span('comment', rest.slice(comment));
-            return out;
-        }
+        // 预处理行：styling.within.preprocessor 关着（LexCPP 的默认），整行都是
+        // SCE_C_PREPROCESSOR，包括 <string> 和标题。
+        if (/^\s*#/.test(line) && i === 0) return span('preprocessor', line);
 
         while (i < n) {
             var ch = line.charAt(i);
@@ -120,11 +108,11 @@
             }
             if (/[A-Za-z_]/.test(ch)) {
                 var word = ID.exec(line.slice(i))[0];
+                // Lexilla 只区分关键字（set 0）和类型词（set 2），其余标识符一律
+                // SCE_C_IDENTIFIER —— 它不会因为首字母大写或后面跟括号就换颜色。
                 var role;
                 if (CPP_KEYWORDS[word]) role = 'keyword';
                 else if (CPP_TYPES[word]) role = 'type';
-                else if (/^[A-Z]/.test(word)) role = 'class';
-                else if (/^\s*\(/.test(line.slice(i + word.length))) role = 'function';
                 else role = 'identifier';
                 out += span(role, word);
                 i += word.length;

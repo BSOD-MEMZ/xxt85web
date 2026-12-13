@@ -11,6 +11,7 @@
     <meta property="og:description" content="纯 Win32 + Scintilla + Direct2D。没有 Electron，没有 Chromium，没有 Qt，没有 .NET。">
     <meta property="og:type" content="website">
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.png">
     <link rel="preload" as="image" href="assets/hero-fog.webp" fetchpriority="high">
     <script>document.documentElement.className = 'js';</script>
     <link rel="stylesheet" href="style.css">
@@ -188,10 +189,10 @@ int main() {
                                             <span class="ncx__panel-actions"><img src="assets/icons/plus-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/trash-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/screen-full-normal-16.png" alt="" width="16" height="16"></span>
                                         </div>
                                         <div class="ncx__terminal">
-                                            <div><span class="ps">PS D:\Dev\nightcode&gt;</span> .\build.ps1</div>
+                                            <div><span class="ps">D:\Dev\nightcode&gt;</span> powershell -File build.ps1</div>
                                             <div class="dim">Compiling 51 sources -&gt; D:\Dev\nightcode\build\NightCode.exe</div>
                                             <div class="dim">Built NightCode.exe (6,711 KB)</div>
-                                            <div><span class="ps">PS D:\Dev\nightcode&gt;</span> <i class="ncx__caret"></i></div>
+                                            <div><span class="ps">D:\Dev\nightcode&gt;</span> <i class="ncx__caret"></i></div>
                                         </div>
                                     </div>
                                 </div>
@@ -204,7 +205,7 @@ int main() {
                                 <span class="ncx__st"><img src="assets/icons/warning-normal-16.png" alt="" width="14" height="14">0</span>
                                 <span class="ncx__st ncx__st--grow"></span>
                                 <span class="ncx__st" id="ncxPos">行 1，列 1</span>
-                                <span class="ncx__st">空格: 4</span>
+                                <span class="ncx__st">Spaces: 4</span>
                                 <span class="ncx__st">UTF-8</span>
                                 <span class="ncx__st">CRLF</span>
                                 <span class="ncx__st" id="ncxLang">C++</span>
@@ -344,19 +345,21 @@ int main() {
                             <div class="vg vg--find" aria-hidden="true">
                                 <div class="vg__head"><span>SEARCH</span><span class="vg__dim">工作区</span></div>
                                 <div class="vg__body">
-                                    <div class="vg__sbox"><img src="assets/icons/search-normal-16.png" alt="" width="16" height="16"><span class="vg__type" style="--type: vg-type-b; --n: 5">theme</span><span class="vg__tog">Aa</span><span class="vg__tog">ab</span><span class="vg__tog">.*</span></div>
-                                    <div class="vg__sinfo vg__appear" style="--in: vg-in-24">5 个结果，3 个文件</div>
-                                    <div class="vg__file vg__appear" style="--in: vg-in-28"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_cpp_1-normal-16.png" alt="" width="16" height="16"><span>theme.cpp</span><i class="vg__badge">2</i></div>
-                                    <div class="vg__hit vg__appear" style="--in: vg-in-31"><span class="vg__no">2</span><span><span class="t-preprocessor">#include</span> <span class="t-string">"<mark>theme</mark>.hpp"</span></span></div>
-                                    <div class="vg__hit vg__appear" style="--in: vg-in-34"><span class="vg__no">474</span><span class="t-comment">// VS Code <mark>theme</mark> files may chain through `include`.</span></div>
-                                    <div class="vg__file vg__appear" style="--in: vg-in-37"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_json-normal-16.png" alt="" width="16" height="16"><span>tokens.json</span><i class="vg__badge">1</i></div>
-                                    <div class="vg__hit vg__appear" style="--in: vg-in-40"><span class="vg__no">106</span><span>    <span class="t-string">"source"</span>: <span class="t-string">"src/vs/platform/<mark>theme</mark>/common/baseSizes.ts"</span> },</span></div>
-                                    <div class="vg__file vg__appear" style="--in: vg-in-43"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_cpp_1-normal-16.png" alt="" width="16" height="16"><span>main.cpp</span><i class="vg__badge">2</i></div>
-                                    <div class="vg__hit vg__appear" style="--in: vg-in-46"><span class="vg__no">132</span><span>nc::<span class="t-class">Theme</span> g_<mark>theme</mark>;</span></div>
-                                    <div class="vg__hit vg__appear" style="--in: vg-in-49"><span class="vg__no">2166</span><span>    <span class="t-keyword">const</span> nc::<span class="t-class">TokenStyle</span> &amp;t = g_<mark>theme</mark>.token(role);</span></div>
+                                    <div class="vg__sbox"><img src="assets/icons/search-normal-16.png" alt="" width="16" height="16"><span class="vg__type" style="--type: vg-type-b; --n: 10">link-check</span><span class="vg__tog">Aa</span><span class="vg__tog">ab</span><span class="vg__tog">.*</span></div>
+                                    <div class="vg__sinfo vg__appear" style="--in: vg-in-22">7 个结果，3 个文件</div>
+                                    <div class="vg__file vg__appear" style="--in: vg-in-25"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_markdown-normal-16.png" alt="" width="16" height="16"><span>AGENTS.md</span><i class="vg__badge">2</i></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-28"><span class="vg__no">216</span><span>`--<mark>link-check</mark>` opens `samples\<mark>link-check</mark>.html`, underlines its two links</span></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-31"><span class="vg__no">217</span><span>the relative one, writing `build\<mark>link-check</mark>.txt`</span></div>
+                                    <div class="vg__file vg__appear" style="--in: vg-in-34"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_html-normal-16.png" alt="" width="16" height="16"><span>link-check.html</span><em class="vg__dir">samples</em><i class="vg__badge">1</i></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-37"><span class="vg__no">4</span><span><span class="t-comment">&lt;!-- --<mark>link-check</mark> opens this file so the relative src resolves --&gt;</span></span></div>
+                                    <div class="vg__file vg__appear" style="--in: vg-in-40"><img src="assets/icons/chevron-down-normal-16.png" alt="" width="16" height="16"><img src="assets/icons/seti-_cpp_1-normal-16.png" alt="" width="16" height="16"><span>main.cpp</span><em class="vg__dir">src</em><i class="vg__badge">4</i></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-43"><span class="vg__no">201</span><span><span class="t-comment">// --<mark>link-check</mark>: underlines the links in the open document</span></span></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-46"><span class="vg__no">202</span><span><span class="t-comment">// first one, writing build\<mark>link-check</mark>.txt</span></span></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-49"><span class="vg__no">17768</span><span>    } <span class="t-keyword">else if</span> (arg == L<span class="t-string">"--<mark>link-check</mark>"</span>) {</span></div>
+                                    <div class="vg__hit vg__appear" style="--in: vg-in-52"><span class="vg__no">18573</span><span>    <span class="t-keyword">const</span> std::wstring log = std::wstring(module) + L<span class="t-string">"\\<mark>link-check</mark>.txt"</span>;</span></div>
                                 </div>
                             </div>
-                            <p class="stage__cap"><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F</kbd></span>全工作区搜索：8 个线程加 mmap，UI 线程不等它。结果按文件分组，命中处高亮。</p>
+                            <p class="stage__cap"><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F</kbd></span>全工作区搜索：8 个线程加 mmap，UI 线程不等它。这 7 处是 NightCode 仓库里 <code>link-check</code> 的真实命中，行号和内容都照抄。</p>
                         </div>
 
                         <!-- 管：提交图，哈希和标题都是 git log 里的原文 -->
@@ -403,13 +406,13 @@ int main() {
                                         <span><img src="assets/icons/terminal-cmd-normal-16.png" alt="" width="16" height="16">cmd</span>
                                     </div>
                                     <div class="vg__term">
-                                        <div><span class="ps">PS D:\Dev\nightcode&gt;</span> <span class="vg__type" style="--type: vg-type-c; --n: 11">.\build.ps1</span></div>
+                                        <div><span class="ps">D:\Dev\nightcode&gt;</span> <span class="vg__type" style="--type: vg-type-c; --n: 28">powershell -File build.ps1</span></div>
                                         <div class="vg__out vg__appear" style="--in: vg-in-20">Built NightCode.exe (6,711 KB)</div>
-                                        <div class="vg__appear" style="--in: vg-in-25"><span class="ps">PS D:\Dev\nightcode&gt;</span> <span class="vg__type" style="--type: vg-type-d; --n: 20">git log --oneline -3</span></div>
+                                        <div class="vg__appear" style="--in: vg-in-25"><span class="ps">D:\Dev\nightcode&gt;</span> <span class="vg__type" style="--type: vg-type-d; --n: 20">git log --oneline -3</span></div>
                                         <div class="vg__out vg__appear" style="--in: vg-in-55">5e92020 docs: close the wiring audit (all three scans at zero)</div>
                                         <div class="vg__out vg__appear" style="--in: vg-in-58">67cf5a9 theme: delete the last 13 decorative tokens</div>
                                         <div class="vg__out vg__appear" style="--in: vg-in-61">2301e0b docs: point AGENTS at docs/wiring-audit.md</div>
-                                        <div class="vg__appear" style="--in: vg-in-66"><span class="ps">PS D:\Dev\nightcode&gt;</span> <i class="ncx__caret"></i></div>
+                                        <div class="vg__appear" style="--in: vg-in-66"><span class="ps">D:\Dev\nightcode&gt;</span> <i class="ncx__caret"></i></div>
                                     </div>
                                 </div>
                             </div>
@@ -485,12 +488,13 @@ int main() {
                 </div>
 
                 <ol class="timeline" data-reveal>
-                    <li><time datetime="2026-11-28">11.28</time><strong>原型跑通</strong><span>自绘外壳、Scintilla、VS Code 主题 JSON、多光标</span></li>
-                    <li><time datetime="2026-11-30">11.30</time><strong>编辑器成形</strong><span>右键菜单、符号导航、重命名、欢迎页</span></li>
-                    <li><time datetime="2026-12-01">12.01</time><strong>接上语言服务器</strong><span>LSP 客户端、设置、主题打包、代码操作</span></li>
-                    <li><time datetime="2026-12-02">12.02</time><strong>搜索、Git、触摸</strong><span>全工作区搜索、提交图与写入侧、触摸手势</span></li>
-                    <li><time datetime="2026-12-05">12.05</time><strong>补全列表重画</strong><span>按 VS Code 的建议组件重做图标和排版</span></li>
-                    <li><time datetime="2026-12-12">12.12</time><strong>KanadeAI 工具循环</strong><span>16 个新工具，接线审计清零</span></li>
+                    <li><time datetime="2026-11-28">11.28</time><strong>原型跑通</strong><span>自绘外壳、Scintilla、VS Code 主题 JSON、多标签</span></li>
+                    <li><time datetime="2026-11-29">11.29</time><strong>一天补上骨架</strong><span>clangd、终端、命令面板、分屏、KanadeAI</span></li>
+                    <li><time datetime="2026-11-30">11.30</time><strong>编辑器手感</strong><span>多光标、右键菜单、符号导航、提交图</span></li>
+                    <li><time datetime="2026-12-01">12.01</time><strong>设置与折叠</strong><span>settings.json、代码折叠、主题 include、快速打开</span></li>
+                    <li><time datetime="2026-12-02">12.02</time><strong>搜索与 Git</strong><span>搜索视图、Git 写入侧、并排 diff、最小地图</span></li>
+                    <li><time datetime="2026-12-05">12.05</time><strong>补全列表重画</strong><span>按 VS Code 的建议组件重做图标与排版</span></li>
+                    <li><time datetime="2026-12-12">12.12</time><strong>工具循环</strong><span>16 个新工具，接线审计清零</span></li>
                 </ol>
             </div>
         </section>

@@ -934,8 +934,8 @@ kbd {
 .vg__caret { display: inline-block; position: relative; width: 0; height: 1.25em; vertical-align: text-bottom; }
 .vg__caret::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ncx-editor-foreground); }
 
-/* 打字：宽度从 0 到 --w，分 --n 步，在 --t0 到 --t1 之间打完（都写在行内 style 里） */
-.vg__type { display: inline-block; width: var(--w); overflow: hidden; vertical-align: bottom; white-space: nowrap; }
+/* 打字：宽度按 --n 分步揭示。用哪个关键帧、播多久，由行内的 --type 和所在小窗的 --dur 决定 */
+.vg__type { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
 
 /* 写：六个光标一起改 */
 .vg__val { position: relative; display: inline-block; width: 1ch; }
@@ -987,6 +987,8 @@ kbd {
 .vg__tog:first-of-type { margin-left: auto; }
 .vg__sinfo { margin: 8px 14px 4px; font: 12px/1.5 var(--font-body); color: var(--ncx-descriptionForeground); }
 .vg__file { height: 22px; padding: 0 14px; display: flex; align-items: center; gap: 6px; font: 13px/22px var(--font-body); }
+.vg__dir { margin-left: 8px; font: 12px/1 var(--font-body); font-style: normal; color: var(--ncx-descriptionForeground); opacity: 0.75; }
+.vg__hit { white-space: pre; }
 .vg__badge {
     margin-left: auto;
     min-width: 20px;
@@ -1105,20 +1107,29 @@ kbd {
     position: relative;
     margin-top: clamp(48px, 6vw, 88px);
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 18px;
 }
-.timeline::before {
+/* 连线由每一节自己画到下一节：最后一段不画，线就不会越过最后一个点。
+   颜色按节次变淡，指向"还在继续写"。 */
+.timeline li { position: relative; padding-top: 28px; }
+.timeline li::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
     top: 7px;
+    left: 12px;
+    width: calc(100% - 12px + 18px);
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--violet-400), var(--violet-200));
+    background: var(--violet-400);
+    opacity: calc(1 - var(--dim, 0) * 0.12);
 }
-.timeline li { position: relative; padding-top: 28px; }
+.timeline li:nth-child(2) { --dim: 1; }
+.timeline li:nth-child(3) { --dim: 2; }
+.timeline li:nth-child(4) { --dim: 3; }
+.timeline li:nth-child(5) { --dim: 4; }
+.timeline li:nth-child(6) { --dim: 5; }
+.timeline li:last-child::after { display: none; }
 .timeline li::before {
     content: "";
     position: absolute;
@@ -1314,8 +1325,8 @@ kbd {
 }
 
 @keyframes vg-type-a { 0%, 5% { width: 0; } 11%, 96% { width: 2ch; } 100% { width: 0; } }
-@keyframes vg-type-b { 0%, 4% { width: 0; } 20%, 96% { width: 5ch; } 100% { width: 0; } }
-@keyframes vg-type-c { 0%, 3% { width: 0; } 18%, 96% { width: 11ch; } 100% { width: 0; } }
+@keyframes vg-type-b { 0%, 4% { width: 0; } 22%, 96% { width: 10ch; } 100% { width: 0; } }
+@keyframes vg-type-c { 0%, 3% { width: 0; } 26%, 96% { width: 26ch; } 100% { width: 0; } }
 @keyframes vg-type-d { 0%, 27% { width: 0; } 52%, 96% { width: 20ch; } 100% { width: 0; } }
 @keyframes vg-in-3 { 0%, 3% { opacity: 0; } 4.5%, 96% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes vg-in-6 { 0%, 6% { opacity: 0; } 7.5%, 96% { opacity: 1; } 100% { opacity: 0; } }
@@ -1466,8 +1477,16 @@ kbd {
     .kanade__art img { width: min(100%, 400px); }
     .facts { grid-template-columns: minmax(0, 1fr); }
     .timeline { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-left: 26px; }
-    .timeline::before { left: 5px; right: auto; top: 4px; bottom: 4px; width: 2px; height: auto; background: linear-gradient(180deg, var(--violet-400), var(--violet-200)); }
+    /* 竖排时连线改由每一节往下画，最后一条不画 */
     .timeline li { padding-top: 0; }
+    .timeline li::after {
+        top: 14px;
+        left: -21px;
+        width: 2px;
+        height: calc(100% + 22px);
+        opacity: 1;
+    }
+    .timeline li:last-child::after { display: none; }
     .timeline li::before { top: 4px; left: -26px; }
     .footer__inner { grid-template-columns: minmax(0, 1fr); }
     .footer__links { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
