@@ -528,16 +528,24 @@
     }
 
     /* ───────────────────────────── 5 占用 ───────────────────────────── */
-    // 数字来自仓库的 README 和 AGENTS.md（Win10 x64，4 GB 内存那台机器）
+    // 数字是 2026-12-19 在本机实测的私有工作集：NightCode.exe 一个进程；
+    // VS Code 1.151.1 全新配置、禁用扩展，汇总全部 Code.exe 进程。
     var MEMORY = {
-        idle: { num: 31.5, label: '私有工作集', priv: 31.5, shared: 25, total: false,
-            desc: '总工作集 56.5 MB，其中约 25 MB 是和系统 DLL 共享的页面，不算在私有工作集里。' },
-        term: { num: 56.9, label: '私有工作集', priv: 56.9, shared: 25.4, total: false,
-            desc: '总工作集 82.3 MB。两个 cmd 会话加一个 clangd。' },
-        big: { num: 115, label: '总工作集', priv: 115, shared: 0, total: true,
+        idle: { num: 26, priv: 26, vs: 531,
+            desc: '总工作集 62 MB，其中约 36 MB 是和系统 DLL 共享的页面，不算在私有工作集里。' },
+        term: { num: 51, priv: 51, vs: 769,
+            desc: '总工作集 92 MB。两个 cmd 会话加一个 clangd。' },
+        big: { num: 103, priv: 103, vs: 781,
             desc: '50 MB 的文本文件，约 230 毫秒打开。超过 20 MB 会关掉语法分析，只保留编辑。' }
     };
-    var CELLS = 160;
+    var CELL_MB = 5;
+    var CELLS = 0;
+    for (var stateKey in MEMORY) {
+        var need = Math.ceil(MEMORY[stateKey].priv / CELL_MB) +
+                   Math.ceil(MEMORY[stateKey].vs / CELL_MB);
+        if (need > CELLS) CELLS = need;
+    }
+    CELLS = Math.ceil(CELLS / 120) * 120;   // 20 / 10 列都排得满整数行
 
     function initMemory() {
         var seg = doc.getElementById('memSeg');
@@ -545,9 +553,8 @@
         if (!seg || !box) return;
 
         var num = doc.getElementById('memNum');
-        var label = doc.getElementById('memLabel');
         var desc = doc.getElementById('memDesc');
-        var legend = box.parentNode.querySelector('.cells__legend');
+        var vsLegend = doc.getElementById('memVs');
         var buttons = seg.querySelectorAll('.seg__btn');
         var cells = [];
         var shown = MEMORY.idle;
@@ -572,17 +579,17 @@
         }
 
         function paint(state) {
-            var priv = Math.round(state.priv), both = Math.round(state.priv + state.shared);
+            var nc = Math.ceil(state.priv / CELL_MB), vs = Math.ceil(state.vs / CELL_MB);
             for (var k = 0; k < cells.length; k++) {
                 var cls = '';
-                if (k < priv) cls = state.total ? 'k-total' : 'k-private';
-                else if (k < both) cls = 'k-shared';
+                if (k < nc) cls = 'k-private';
+                else if (k < nc + vs) cls = 'k-vs';
                 cells[k].className = cls;
             }
-            legend.children[0].lastChild.textContent = state.total ? '总工作集' : '私有工作集';
-            legend.children[0].firstChild.className = state.total ? 'k-total' : 'k-private';
-            legend.children[1].hidden = state.total;
-            label.textContent = state.label;
+            vsLegend.textContent = fmt(state.vs) + ' MB';
+            box.setAttribute('aria-label',
+                '一格 ' + CELL_MB + ' MB，不足一格按一格。NightCode ' + fmt(state.priv) +
+                ' MB，VS Code ' + fmt(state.vs) + ' MB。');
             desc.textContent = state.desc;
             count(shown.num, state.num);
             shown = state;
@@ -685,7 +692,7 @@
                 }
             });
         }, { rootMargin: '-35% 0px -55% 0px' });
-        ['memory', 'features', 'story', 'kanade', 'build'].forEach(function (id) {
+        ['memory', 'features', 'kanade', 'build'].forEach(function (id) {
             var section = doc.getElementById(id);
             if (section) observer.observe(section);
         });
