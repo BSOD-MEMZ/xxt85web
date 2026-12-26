@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201b40">
+<title>下课以后 · xxtsoft 2026 年度回顾</title>
+<meta name="description" content="从一台塞得进课桌的 J1900，到拿试卷剪彩的机房。翻开 xxtsoft 这一年的课间相册。">
+<link rel="icon" href="../favicon.ico">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff4d9;--gold:#ffcd87;--ink:#191630;--mono:Consolas,monospace;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.8 'Microsoft YaHei','PingFang SC',sans-serif}
+a,button{color:inherit;text-decoration:none}button{background:none;border:0;font:inherit;padding:0;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.cover{height:100svh;min-height:560px;position:relative;isolation:isolate;background:linear-gradient(#302762,#995c97,#ff9461,#311b49);overflow:hidden}
+canvas,.sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:-1}
+.sky{overflow:hidden}.sky i{position:absolute;background:white;width:3px;height:3px;animation:blink 3s steps(4) infinite}
+@keyframes blink{50%{opacity:.14}}
+header,.base,footer,.tools,.wordmark,.switch,.contents,.enter,.links{display:flex;align-items:center}
+header,.base,footer{justify-content:space-between;padding:0 4.2vw;gap:16px}
+header{height:clamp(76px,11vh,116px);text-shadow:0 2px 4px #291f55}
+.wordmark{font:900 25px/1 'Trebuchet MS',sans-serif;letter-spacing:-1.2px;gap:12px}
+.wordmark svg{width:35px;color:var(--gold)}.tools{gap:26px}.switch,.contents{min-height:44px;gap:10px;font-weight:bold;font-size:14px}.switch svg,.contents svg{width:21px}.tools button:hover,.wordmark:hover,.links a:hover,footer a:hover{color:var(--gold)}
+.title{position:absolute;left:50%;transform:translate(-50%,-50%);top:37%;width:min(65vw,95svh,980px);text-align:center;color:#fff6de;text-shadow:0 2px 4px #522964}
+.title p{margin:0 0 clamp(20px,3.8svh,42px);display:flex;align-items:center;justify-content:center;font-size:clamp(15px,1.5vw,24px);letter-spacing:.22em;gap:1em;font-weight:700}
+.title p:before,.title p:after{content:'';height:2px;width:2.4em;background:#ffe5bf;box-shadow:0 2px #704070}
+h1{margin:0;line-height:0}h1 svg{width:100%;filter:drop-shadow(0 .45vw #b65a71) drop-shadow(0 .48vw #593361)}
+.enter{width:max-content;margin:clamp(32px,6svh,72px) auto 0;gap:16px;background:var(--paper);color:#352446;text-shadow:none;padding:11px 25px;font-size:16px;font-weight:900;letter-spacing:.12em;box-shadow:0 4px #e99876,0 8px #55325a,4px 0 #55325a,-4px 0 #55325a,0 -4px #55325a;transition:translate .18s}
+.enter:hover{translate:0 -4px;background:white}.enter:active{translate:0 3px}.enter svg{width:14px}
+.base{position:absolute;bottom:4%;width:100%;color:#f5d6c8;font:13px var(--mono);letter-spacing:.09em}.base a{display:flex;align-items:center;gap:12px;font:13px 'Microsoft YaHei',sans-serif}.base svg{width:18px}
+#album{width:min(1160px,86%);margin:auto;padding:10vh 0}
+article{display:grid;grid-template-columns:52% 40%;justify-content:space-between;align-items:center;min-height:88svh;padding:8vh 0;gap:5%;position:relative}
+article:nth-child(even) figure{order:1;rotate:2deg}article:nth-child(even){grid-template-columns:40% 52%}
+figure{margin:0;rotate:-2deg;background:var(--paper);color:#3f304e;padding:clamp(9px,1.1vw,16px);box-shadow:8px 10px #0f0d26;position:relative}
+figure:before{content:'';position:absolute;top:-14px;left:35%;width:30%;height:32px;background:repeating-linear-gradient(-45deg,#ffb895bd 0 7px,#ffd7bdbd 7px 14px);rotate:-4deg;z-index:1;pointer-events:none}
+figure button{width:100%;display:block;cursor:zoom-in;overflow:hidden}figure img{width:100%;aspect-ratio:1.36;object-fit:cover;display:block;transition:scale .45s}figure button:hover img{scale:1.04}
+figcaption{display:flex;justify-content:space-between;align-items:center;font:bold 14px/1.5 'Microsoft YaHei',sans-serif;padding:16px 4px 4px}figcaption span{font:14px var(--mono)}
+time{color:var(--gold);font:bold 16px var(--mono);letter-spacing:.1em}time:before{content:'';display:inline-block;background:currentColor;width:10px;height:10px;margin-right:16px;box-shadow:4px 4px #a35068}
+h2{font-size:clamp(32px,3.9vw,60px);line-height:1.25;letter-spacing:-.04em;margin:20px 0 26px;text-wrap:balance}
+article p,.bye p{color:#dad2e6;font-size:clamp(16px,1.23vw,19px);line-height:2;margin:14px 0;text-align:justify}
+.links{gap:10px 24px;flex-wrap:wrap;margin-top:26px}.links a{font-size:15px;border-bottom:1px solid #c48384;padding:5px 0}.links a:after{content:' ↗';color:var(--gold)}
+.bye{text-align:center;background:linear-gradient(var(--ink),#423065 60%,#bd6478 130%);padding:14vh 6vw 18vh}.bye p{text-align:center}.bye h2{font-size:clamp(42px,7vw,112px)}.bye .links{justify-content:center}.bye svg{width:64px;color:var(--gold)}footer{padding-block:32px;font-size:14px}
+dialog{border:0;padding:0;max-width:92vw;max-height:90svh;background:transparent;color:var(--paper)}dialog::backdrop{background:#120e28e8;backdrop-filter:blur(12px)}dialog button{display:block;margin:0 0 8px auto;min-height:44px}dialog img{display:block;max-width:90vw;max-height:76svh;object-fit:contain}nav{width:min(84vw,480px)}nav a{display:flex;gap:24px;align-items:center;border-top:1px solid #ffffff42;padding:14px 0;font-size:clamp(18px,4vw,25px)}nav a:hover,dialog button:hover{color:var(--gold)}nav span{font:16px var(--mono);color:var(--gold)}
+@media(max-width:800px){.title{width:88vw;top:35%}.title p{letter-spacing:.12em}.tools{gap:16px}.wordmark{font-size:21px;gap:8px}.wordmark svg{width:28px}.switch span{display:none}header,.base{padding-inline:6vw}.base{font-size:11px}.enter{font-size:14px;padding:9px 18px}.base a{font-size:12px;gap:6px}#album{padding:5vh 0}article,article:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:46px;min-height:auto;padding:64px 0}article:nth-child(even) figure{order:0}figure{width:96%;margin:auto}figcaption{font-size:12px;padding-top:12px}h2{font-size:clamp(32px,8.4vw,48px)}footer{flex-wrap:wrap}}
+@media(max-height:600px) and (orientation:landscape){.cover{min-height:420px}.title{top:41%;width:74svh}.enter{margin-top:22px;padding:5px 15px}.title p{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pc" viewBox="0 0 18 16"><path fill="currentColor" d="M2 0h14v1h1v10h-1v1H2v-1H1V1h1zM0 13h18v2H0z"/><path fill="#372953" d="M3 2h12v7H3zM2 14h9v1H2z"/><path fill="#fff4d9" d="M5 3h2v3H5zm6 0h2v3h-2zM7 6h4v1H7z"/></symbol>
+<path id="star" d="M0 -6h1v3h1v2h2v1h2v1H3v1H2v2H1v2H0V3h-1V2h-2V1h-3V0h3v-1h2v-2h1z"/>
+</defs></svg>
+<main>
+<section class="cover" id="top">
+<canvas aria-hidden="true"></canvas><div class="sky" aria-hidden="true"></div>
+<header><a class="wordmark" href="../index.html" aria-label="xxtsoft 首页"><svg viewBox="0 0 18 16"><use href="#pc"/></svg>xxtsoft</a>
+<div class="tools"><button class="switch" aria-label="切换夜景" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 1h4v2H9v2H7v6h2v2h2v1h5v-2h3v2h-2v2h-2v2H6v-2H3v-3H1V7h2V4h2V2h3zM15 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg><span>夜景</span></button>
+<button class="contents" aria-haspopup="dialog"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 3h18v2H1zm0 6h18v2H1zm0 6h18v2H1z"/></svg>目录</button></div></header>
+<div class="title"><p>xxtsoft 2026 年度回顾</p>
+<h1 aria-label="下课以后"><svg aria-hidden="true" viewBox="0 0 151 29" fill="currentColor" shape-rendering="crispEdges">
+<g fill="#ffdc86"><use href="#star" x="6" y="10"/><use href="#star" x="144" y="19"/></g>
+<g transform="translate(16 1)"><path d="M0 1h27v5H15v21h-5V6H0zM16 9h4v2h3v2h3v5h-5v-2h-3v-2h-2z"/>
+<g transform="translate(31)"><path d="M1 0h4v2h2v4H3V4H1zM0 8h6v12h2v4H6v2H2V12H0zM8 0h18v13H8zM12 3v2h10V3zm0 5v2h10V8z" fill-rule="evenodd"/><path d="M15 2h4v25h-4zM7 14h20v4H7zM11 18h4v4h-2v2h-2v2H7v-4h2v-2h2zm8 0h4v2h2v2h2v4h-4v-2h-2v-2h-2z"/></g>
+<path transform="translate(62)" d="M2 1h5v17h2v-2h3v5H9v2H5v2H0v-5h2zM9 1h5v3h2v3h2v5h-5V9h-2V6H9zM20 0h5v12h-1v5h-1v2h2v2h2v6h-4v-3h-2v-2h-2v2h-3v2h-3v1H9v-4h3v-2h3v-2h2v-3h2v-5h1z"/>
+<path transform="translate(93)" fill-rule="evenodd" d="M2 3h10V2h6V1h5V0h2v5h-5v1h-7v1H7v2h20v4H7v6H6v5H4v3H0v-7h1v-5h1zM8 15h18v12h-5v-1h-8v1H8zm5 4v3h8v-3z"/></g></svg></h1>
+<a class="enter" href="#nas"><svg viewBox="0 0 7 9" fill="currentColor"><path d="M0 0h2v1h1v1h2v1h1v1h1v1H6v1H5v1H3v1H2v1H0z"/></svg>开始回放</a></div>
+<div class="base"><span>© 2026 xxt8582753</span><a href="#nas">向下滚动 <svg viewBox="0 0 16 12"><path d="m2 1 6 5 6-5M2 6l6 5 6-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></div>
+</section>
+<div id="album">
+<article id="nas"><figure><button><img src="assets/installnas.jpg" alt="拆开小主机，准备组装 NAS"></button><figcaption>科技楼里的旧主机 <span>01 / 05</span></figcaption></figure>
+<div><time datetime="2026-01-23">01.23</time><h2>“xxt，你知道吗，<br>S老师那里有好多配件！”</h2>
+<p>一下课，Cookie 就跑来了。我想要一台永远不关机的 Git 服务器。听到这句话，当然得跟他去趟科技楼。</p>
+<p>拆开第一台，华硕 B85，四代 CPU。再拆一台，J1900。Cookie 查完参数，很不理解我为什么偏偏挑了台更慢的。</p>
+<p>它的 TDP 只有 10W。最重要的是，能塞进课桌啊。</p><div class="links"><a href="webuildnas.html">后来这台 NAS 怎么了？</a></div></div></article>
+<article id="race"><figure><button><img loading="lazy" src="assets/competition28.jpg" alt="七月国赛现场"></button><figcaption>八小时，校园资源流转系统 <span>02 / 05</span></figcaption></figure>
+<div><time datetime="2026-07-29">07.29</time><h2>回程的高铁上，<br>答辩还没结束。</h2>
+<p>五月写《我！们！进！省！赛！啦！》的时候，感叹号打得手都快酸了。后来拿了湖南省一等奖第一名，真到了国赛答辩，第一句话却有点发虚。</p>
+<p>八小时，两个 AI 并行干活。我腾出手调配色、画素材、抠动画。评委却只想听一句：<strong>“只讲你的创新点就行了。”</strong></p>
+<p>窗外的江南一路往后退。要是再给我一次机会，第一句该怎么讲？</p><div class="links"><a href="competition.html">五月的好消息</a><a href="competition2.html">七月的国赛手记</a></div></div></article>
+<article id="bell"><figure><button><img loading="lazy" src="assets/superripple.jpg" alt="ClassIslandInjector 的屏幕特效"></button><figcaption>课表也有自己的特效 <span>03 / 05</span></figcaption></figure>
+<div><time datetime="2026-08-13">08.13</time><h2>每天抬头都能看见，<br>那就改好看一点。</h2>
+<p>六月给 ClassIsland 做了个插件，叫 EntertainingIsland。到了八月，连课表本身长什么样，我也想管一管了。</p>
+<p>于是有了 ClassIslandInjector。换颜色、放图片、改媒体控件，还能在屏幕上放烟花。一般人看课表，大概只想知道下一节是什么课吧。</p><div class="links"><a href="entertainingisland.html">六月的插件</a><a href="classislandinjector.html">八月的样式注入器</a></div></div></article>
+<article id="drum"><figure><button><img loading="lazy" src="assets/taiko11.jpg" alt="用试卷拼成彩带，在机房门口剪彩"></button><figcaption>南方中学，机房门口 <span>04 / 05</span></figcaption></figure>
+<div><time datetime="2026-08-31">08.31</time><h2>彩带？<br>撕几张卷子就有了。</h2>
+<p>雨停了，我们在校门口等那面鼓。眼看快到晚自习，驿站查不到快递，最后 kingstar 从保安室抱出了纸箱。我们举着它一路跑进机房。</p>
+<p>第二天，八九个人围着一面一百来块钱的小鼓。总得搞点仪式吧？我把卷子撕成条，拼起来贴在门口，kingstar 拿着剪刀。</p>
+<p>咔。大家在门外欢呼、鼓掌。</p><div class="links"><a href="taiko.html">“咚咚雷音祭”始末</a></div></div></article>
+<article id="sekai"><figure><button><img loading="lazy" src="assets/playonseewo.jpg" alt="同学在希沃大屏上体验 CppSekai"></button><figcaption>出镜：@Shitakara4banme <span>05 / 05</span></figcaption></figure>
+<div><time datetime="2026-09-25">09.25</time><h2>这回，<br>教室就是机厅。</h2>
+<p>手机上的音游，换到教室前面那块希沃大屏上打，会是什么样？</p>
+<p>我把这个问题写成了 CppSekai，一个跑在 Windows 上的 PJSK 模拟器。以前在座位上等下课，现在得先看看讲台前面有没有人排队。</p><div class="links"><a href="cppsekai.html">读开发记录</a><a href="https://github.com/BSOD-MEMZ/CppSekai">看项目源码</a></div></div></article>
+</div>
+<section class="bye" id="end"><svg viewBox="0 0 18 16" aria-hidden="true"><use href="#pc"/></svg><h2>明年，下课见。</h2><p>五月二十二日，<a href="4thanniversary.html" style="text-decoration:underline">xxtsoft 满四岁了</a>。<br>想把这一年存下来，连同那声「咔」，还有门外的掌声。<br>谢谢你也来这间机房坐了一会儿。</p><div class="links"><a href="scanning.html">十月，回来改网站</a><a href="https://github.com/BSOD-MEMZ">GitHub</a><a href="https://space.bilibili.com/1975308950">B 站空间</a></div></section>
+</main>
+<footer><a href="../index.html">← xxtsoft 首页</a><a href="#top">回到封面 ↑</a></footer>
+<dialog id="menu" aria-label="回顾目录"><button>关闭 ×</button><nav><a href="#nas"><span>01.23</span>课桌里的服务器</a><a href="#race"><span>07.29</span>国赛与回程高铁</a><a href="#bell"><span>08.13</span>课表改造计划</a><a href="#drum"><span>08.31</span>机房剪彩仪式</a><a href="#sekai"><span>09.25</span>课间十分钟</a><a href="#end"><span>12.26</span>写在年末</a></nav></dialog>
+<dialog id="photo" aria-label="照片大图"><button>关闭 ×</button><img alt=""></dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+$('.contents').onclick = () => $('#menu').showModal();
+document.querySelectorAll('dialog').forEach(d => d.onclick = e => {
+  if (e.target === d || e.target.closest('a,button')) d.close();
+});
+document.querySelectorAll('figure button').forEach(b => {
+  const image = b.querySelector('img');
+  b.setAttribute('aria-label','放大照片：'+image.alt);
+  b.onclick = () => {
+    const full = $('#photo img');
+    full.src = image.src;
+    full.alt = image.alt;
+    $('#photo').showModal();
+  };
+});
+</script>
+<script src="after-class.js"></script>
+</body>
+</html>
