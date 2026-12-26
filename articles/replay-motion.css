@@ -1,0 +1,46 @@
+/* Project-specific previews: dark host, accent mask, two equal columns. */
+.timer .sandbox{background:linear-gradient(130deg,#006865,#002a31)}
+.timer .countdown{width:96cqw;padding:0;background:#1e1e1e;color:#dadada;border:1px solid #ffffff30;border-radius:1.2cqw;font-size:2.7cqw;font-weight:400}
+.timer .notice{display:grid;grid-template-columns:1fr 1fr;width:100%;align-items:center;height:7.1cqw;text-align:center;white-space:nowrap}
+.timer .notice strong,.timer .notice b{font:bold 2.85cqw 'Segoe UI','Microsoft YaHei',sans-serif;color:white}
+.timer .notice strong{font-size:3.2cqw}.timer .notice em{margin-left:.65cqw;font:normal 2.1cqw 'Segoe UI',sans-serif;color:#ccc}
+.timer .notice.mask{display:flex;justify-content:center;gap:1.5cqw;background:#38e1dc;color:#09272a;font-weight:bold;font-size:3.2cqw}
+.timer .notice svg{width:3.4cqw;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.timer .countdown:after{height:.48cqw}.timer .countdown:has(.mask,.break):after{display:none}
+.layers .sandbox{background:repeating-conic-gradient(#2d2f34 0 25%,#26282d 0 50%) 0 0/24px 24px}
+#workshop .layers .widget{width:42%;padding:0;border:0;background:none;outline:1px dashed #49c7ff;outline-offset:0;border-radius:0;box-shadow:none}
+#workshop .layers .widget img{display:block;width:100%;pointer-events:none}
+#workshop .widget i{inset:-5px;opacity:1}.widget i:before{content:'';position:absolute;top:-12px;left:50%;height:10px;width:10px;background:#7056e9;border-radius:50%;border:1px solid white}
+.island{position:absolute;left:15%;top:41%;width:70%;padding:1cqw;text-align:center;font-weight:600;font-size:3cqw;background:#30333acc;border-radius:1.5cqw;color:white;pointer-events:none;outline:1px dashed #76c6ff96}
+.island strong{display:block;font-weight:400;opacity:.8;font-size:2.6cqw}
+#intro:focus{outline:none}
+@media(prefers-reduced-motion:no-preference){
+ :root{--land:cubic-bezier(.18,.78,.24,1)}
+ #screen{transition:opacity .43s ease,scale .44s var(--land),translate .44s var(--land),filter .42s}
+ #screen.leaving{opacity:0;scale:.965;translate:0 3vh;filter:blur(5px);pointer-events:none}
+ #screen.leaving.finale{scale:1.065;translate:0 -2vh;filter:brightness(1.45) blur(9px);transition-duration:.9s}
+ #soundtrack{transition:opacity .3s,translate .32s var(--land),box-shadow .35s}
+ #soundtrack.leaving{translate:0 110%;opacity:0;pointer-events:none}
+ @starting-style{
+  #screen:not([hidden]){opacity:0;translate:0 5vh;scale:.96;filter:blur(6px)}
+  #soundtrack:not([hidden]){opacity:0;translate:0 105%}
+ }
+ #soundtrack button,#screen>button,#reel button,.choices button{transition:scale .2s var(--land),color .2s,background-color .24s,box-shadow .2s}
+ #soundtrack button:hover,#screen>button:hover,.choices button:hover{scale:1.055}
+ #soundtrack button:active,#screen>button:active,#reel button:active,.choices button:active{scale:.91}
+ #soundtrack .play:hover{box-shadow:0 0 0 6px #87ffe626,0 0 20px #74ffe873}
+ #soundtrack .play:focus-visible{outline-color:white}
+ #scrub::-webkit-slider-thumb{transition:scale .18s,box-shadow .18s}
+ #scrub:is(:hover,:active)::-webkit-slider-thumb{scale:1.28;box-shadow:0 0 0 6px #7fffe53b}
+ #jp span{transition:filter .22s}#jp span.singing{filter:drop-shadow(0 0 6px #88fff2a6)}
+ #subtitle{transition:transform .32s var(--land)}#jp,#cn{transition:font-size .32s var(--land)}
+ #workshop>div,.showcase #cine,#screen #snip:not([hidden]){animation:surface .44s var(--land) backwards}
+ .layers .sandbox{animation:canvas-in .32s var(--land) backwards}
+ #reel img{transition:scale .26s var(--land),filter .25s}#reel button:hover img{scale:1.035;filter:brightness(1.1)}
+ dialog{transition:opacity .2s,scale .24s var(--land),display .25s allow-discrete,overlay .25s allow-discrete;opacity:0;scale:.95}
+ dialog[open]{opacity:1;scale:1}dialog::backdrop{transition:opacity .24s,display .25s allow-discrete,overlay .25s allow-discrete;opacity:0}dialog[open]::backdrop{opacity:1}
+ @starting-style{dialog[open]{opacity:0;scale:.94}dialog[open]::backdrop{opacity:0}}
+ #photo img{animation:surface .28s var(--land) backwards}
+ @keyframes surface{from{opacity:0;transform:translateY(12px)}}
+ @keyframes canvas-in{from{opacity:0;scale:.94}}
+}

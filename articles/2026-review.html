@@ -13,7 +13,7 @@
 body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.8 'Microsoft YaHei','PingFang SC',sans-serif}
 a,button{color:inherit;text-decoration:none}button{background:none;border:0;font:inherit;padding:0;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:6px}
 .cover{height:100svh;min-height:560px;position:relative;isolation:isolate;background:linear-gradient(#302762,#995c97,#ff9461,#311b49);overflow:hidden}
-canvas,.sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:-1}
+canvas,.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .sky{overflow:hidden}.sky i{position:absolute;background:white;width:3px;height:3px;animation:blink 3s steps(4) infinite}
 @keyframes blink{50%{opacity:.14}}
 header,.base,footer,.tools,.wordmark,.switch,.contents,.enter,.links{display:flex;align-items:center}
@@ -21,12 +21,7 @@ header,.base,footer{justify-content:space-between;padding:0 4.2vw;gap:16px}
 header{height:clamp(76px,11vh,116px);text-shadow:0 2px 4px #291f55}
 .wordmark{font:900 25px/1 'Trebuchet MS',sans-serif;letter-spacing:-1.2px;gap:12px}
 .wordmark svg{width:35px;color:var(--gold)}.tools{gap:26px}.switch,.contents{min-height:44px;gap:10px;font-weight:bold;font-size:14px}.switch svg,.contents svg{width:21px}.tools button:hover,.wordmark:hover,.links a:hover,footer a:hover{color:var(--gold)}
-.title{position:absolute;left:50%;transform:translate(-50%,-50%);top:37%;width:min(65vw,95svh,980px);text-align:center;color:#fff6de;text-shadow:0 2px 4px #522964}
-.title p{margin:0 0 clamp(20px,3.8svh,42px);display:flex;align-items:center;justify-content:center;font-size:clamp(15px,1.5vw,24px);letter-spacing:.22em;gap:1em;font-weight:700}
-.title p:before,.title p:after{content:'';height:2px;width:2.4em;background:#ffe5bf;box-shadow:0 2px #704070}
-h1{margin:0;line-height:0}h1 svg{width:100%;filter:drop-shadow(0 .45vw #b65a71) drop-shadow(0 .48vw #593361)}
-.enter{width:max-content;margin:clamp(32px,6svh,72px) auto 0;gap:16px;background:var(--paper);color:#352446;text-shadow:none;padding:11px 25px;font-size:16px;font-weight:900;letter-spacing:.12em;box-shadow:0 4px #e99876,0 8px #55325a,4px 0 #55325a,-4px 0 #55325a,0 -4px #55325a;transition:translate .18s}
-.enter:hover{translate:0 -4px;background:white}.enter:active{translate:0 3px}.enter svg{width:14px}
+
 .base{position:absolute;bottom:4%;width:100%;color:#f5d6c8;font:13px var(--mono);letter-spacing:.09em}.base a{display:flex;align-items:center;gap:12px;font:13px 'Microsoft YaHei',sans-serif}.base svg{width:18px}
 #album{width:min(1160px,86%);margin:auto;padding:10vh 0}
 article{display:grid;grid-template-columns:52% 40%;justify-content:space-between;align-items:center;min-height:88svh;padding:8vh 0;gap:5%;position:relative}
@@ -44,40 +39,139 @@ dialog{border:0;padding:0;max-width:92vw;max-height:90svh;background:transparent
 @media(max-width:800px){.title{width:88vw;top:35%}.title p{letter-spacing:.12em}.tools{gap:16px}.wordmark{font-size:21px;gap:8px}.wordmark svg{width:28px}.switch span{display:none}header,.base{padding-inline:6vw}.base{font-size:11px}.enter{font-size:14px;padding:9px 18px}.base a{font-size:12px;gap:6px}#album{padding:5vh 0}article,article:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:46px;min-height:auto;padding:64px 0}article:nth-child(even) figure{order:0}figure{width:96%;margin:auto}figcaption{font-size:12px;padding-top:12px}h2{font-size:clamp(32px,8.4vw,48px)}footer{flex-wrap:wrap}}
 @media(max-height:600px) and (orientation:landscape){.cover{min-height:420px}.title{top:41%;width:74svh}.enter{margin-top:22px;padding:5px 15px}.title p{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* 放映时，照片和字幕共用音频的时钟。 */
+:root{--mint:#87ffe6}
+.credit{display:block;margin:22px auto 0;font:600 13px/1.7 'Microsoft YaHei',sans-serif;color:white;letter-spacing:.05em;text-shadow:0 1px 4px #351733,0 0 12px #702450;background:#39204ca6;padding:6px 15px;width:max-content;max-width:100%;border-radius:4px}
+.credit span{color:var(--mint)}.title{top:38%}.enter{margin-top:4svh}.enter:hover{background:var(--mint)}
+#soundtrack{position:fixed;inset:auto 0 0;z-index:9;background:#15142cf5;color:#fff9ec;box-shadow:0 -8px 45px #16112b66;padding:14px 4vw calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;font-size:14px}
+#soundtrack[hidden],#screen[hidden]{display:none}#soundtrack button{min-height:42px;min-width:42px;font-weight:bold}#soundtrack button:hover,#soundtrack [aria-pressed=true]{color:var(--mint)}#soundtrack .play{border-radius:50%;background:var(--mint);color:#181933;font:900 18px/1 Arial;width:42px;flex:none}#soundtrack .play:hover{color:#181933;background:white}
+#scrub{position:absolute;top:-10px;left:0;height:20px;margin:0;width:100%;appearance:none;cursor:pointer;background:transparent;--pos:0%}#scrub::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--mint) var(--pos),#575073 var(--pos))}#scrub::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:white;border-radius:50%;margin-top:-5px;box-shadow:0 0 12px #8dfcea}#scrub::-moz-range-track{background:#575073;height:4px}#scrub::-moz-range-progress{background:var(--mint);height:4px}
+#clock{font:13px var(--mono);color:#bebaec}#subtitle{flex:1;min-width:0;text-align:center;line-height:1.5;overflow-wrap:anywhere}#jp{font-size:clamp(16px,1.4vw,23px);font-weight:bold;letter-spacing:.04em}#jp span{background:linear-gradient(to right,var(--mint) var(--fill,0%),#fff var(--fill,0%));background-clip:text;color:transparent}#cn{font-size:14px;color:#ddd9f5}#subtitle small{color:#d2cde8}#volume{width:80px;accent-color:var(--mint)}
+body.listening{padding-bottom:145px}body.showing{overflow:hidden}#screen{position:fixed;inset:0;z-index:8;background:#16132c;isolation:isolate;overflow:hidden;display:grid;align-content:center;padding:0 8vw 100px}
+#screen:before,#screen:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#582b63aa,#19163ccc),var(--still) center/cover;filter:blur(30px);scale:1.2}#screen:after{filter:none;scale:1;background:radial-gradient(ellipse at 85% 85%,#fe96834d,transparent 60%),radial-gradient(#fff6 1px,transparent 1px) 0 0/47px 47px;opacity:.65}
+#screen.dawn:before{background:linear-gradient(160deg,#214786,#449cbb 58%,#ffb699)}#screen.dawn:after{background:radial-gradient(circle at 72% 65%,#fff7d5 0 6%,#ffdd9c77 6.2%,transparent 33%),radial-gradient(#fff8 1px,transparent 1px) 0 0/44px 44px}
+#cut{display:grid;align-items:center;grid-template-columns:55% 1fr;gap:6vw}#cut img{width:100%;max-height:60svh;object-fit:contain;filter:drop-shadow(8px 14px 22px #11142c80);rotate:-3deg}#cut h2{font-size:clamp(36px,4vw,80px);margin:14px 0;white-space:pre-line}#cut p{margin:0;color:#fff;font-size:clamp(16px,1.4vw,24px)}#cut b{font:700 18px var(--mono);color:var(--mint);letter-spacing:.1em}#cut.words{display:block;text-align:center}#cut.words h2{font-size:clamp(42px,7vw,105px);text-shadow:0 6px #20183b38}#screen>button{position:absolute;right:5vw;top:3svh;padding:8px 12px;background:#16142f66;border-radius:3px}#screen>strong{position:absolute;top:4svh;left:6vw;letter-spacing:.1em;font-size:14px}.showing #soundtrack{background:linear-gradient(transparent,#171530bb);box-shadow:none}.showing #scrub{top:auto;bottom:0}.showing #subtitle{transform:translateY(-12px)}.showing #jp{font-size:clamp(18px,2vw,34px)}.showing #cn{font-size:clamp(15px,1.3vw,22px);color:white}
+#extras{margin:10vh auto;width:min(900px,86%)}#extras h2{color:var(--mint)}#extras a{display:flex;align-items:baseline;gap:24px;border-top:1px solid #ffffff30;padding:22px 0;font-size:clamp(17px,2vw,25px)}#extras a:hover{color:var(--mint)}#extras a:after{content:'↗';margin-left:auto}#extras small{font:15px var(--mono);color:var(--gold)}
+@media(max-width:800px){#soundtrack{flex-wrap:wrap;gap:4px 12px;justify-content:center;padding:12px 4vw calc(9px + env(safe-area-inset-bottom))}#volume{display:none}#subtitle{flex-basis:100%;order:-1;margin-bottom:6px}#jp,.showing #jp{font-size:16px}#cn,.showing #cn{font-size:13px}#clock{font-size:12px}#cut{grid-template-columns:1fr;gap:4vh;text-align:center}#cut img{max-height:33svh}#cut h2{font-size:28px;margin:8px 0}#cut p{font-size:15px}#cut b{font-size:14px}#screen{padding:42px 7vw 150px}.credit{font-size:11px}.showing #subtitle{transform:none}#extras a{gap:14px}.showing #soundtrack{background:#17153090}body.listening{padding-bottom:185px}}
+@media(max-height:570px){#cut{grid-template-columns:42% 1fr;gap:5vw;text-align:left}#cut h2,#cut.words h2{font-size:25px}#cut img{max-height:42svh}#cut p{font-size:14px}#screen{padding:44px 6vw 122px}.credit{display:none}.showing #subtitle{transform:none}#soundtrack{padding-block:6px}}
+
+/* 夏空 / 余白留给风 */
+:root{--ink:#f3fbff;--paper:#163f59;--gold:#087c89;--serif:'Songti SC','Noto Serif CJK SC','SimSun',serif}
+body{background:linear-gradient(#d6f5ff,#fff 24%,#e5f7fc 53%,#fff 77%);overflow-x:clip}
+.cover{background:linear-gradient(#238ad6,#99e6fa 55%,white);color:white}
+.cover canvas,.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.sky{background:linear-gradient(180deg,#07578d40,transparent 16%,transparent 81%,#064e7826)}
+header{position:relative;z-index:1;text-shadow:0 2px 10px #16558088}.wordmark svg,.bye svg{color:currentColor}.wordmark{font-style:italic}.tools button:hover,.wordmark:hover{color:#ddffff}
+.title{position:absolute;top:47%;left:50%;translate:-50% -50%;width:100%;text-align:center;color:#124d70;text-shadow:0 1px 12px #fff9}
+.title p{font:600 clamp(13px,1.22vw,20px)/1.5 'Microsoft YaHei',sans-serif;letter-spacing:.28em;margin:0 0 3.5svh}
+h1{font:500 min(13.5vw,19svh)/1.18 var(--serif);letter-spacing:.1em;text-indent:.1em;margin:0;filter:drop-shadow(0 5px 12px #fff9);background:linear-gradient(165deg,#0d416b 25%,#137f95 72%,#186290);background-clip:text;color:transparent;text-shadow:none}
+.jpname{font:italic 500 clamp(14px,1.4vw,22px) var(--serif);letter-spacing:.45em;margin:2svh auto 6svh;display:flex;justify-content:center;align-items:center;gap:22px}.jpname:before,.jpname:after{content:'';width:6vw;height:1px;background:currentColor;opacity:.5}
+.enter{width:max-content;margin:auto;gap:14px;background:#066b83;color:white;padding:14px 31px;letter-spacing:.13em;border-radius:44px;box-shadow:0 10px 38px #105c8050,inset 0 0 0 1px #ffffff9c;text-shadow:none;font-size:16px;transition:.3s}.enter svg{width:12px}.enter:hover{translate:0 -3px;background:#005675}.credit{margin:20px auto 0;font-size:13px;font-weight:600;letter-spacing:.05em;color:#144760;text-shadow:0 0 8px white,0 1px 4px white}.base{color:#123f60;text-shadow:0 0 5px white;font-weight:bold}
+.dusk .title,.dusk .credit,.dusk .base{color:white;text-shadow:0 2px 10px #2a254c}.dusk h1{background:none;color:#fff9e8;filter:drop-shadow(0 4px 14px #70416770)}.dusk .enter{background:#484779}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:.03em}article p,.bye p,.letter p{color:#33536b;line-height:2.1}time:before{box-shadow:none;rotate:45deg;width:7px;height:7px}figure{background:white;box-shadow:0 22px 55px #16507526,0 3px 9px #25568010;color:#325368}figure:before{background:#92dbe589}figcaption{font-weight:400}.links a{border-color:#6cbac9}.letter{width:min(610px,84vw);margin:16vh auto 4vh}.letter small,.letter em{letter-spacing:.16em;color:#087c89}.letter em{display:block;text-align:right;font:italic 16px var(--serif)}.letter p{font-size:18px}.letter h2{font-size:clamp(25px,4vw,46px);margin:36px 0}
+.strip{padding:8vh 0;background:linear-gradient(125deg,#116280,#173b61);color:white}.strip h2{margin-left:8vw}.strip>div{display:flex;overflow:auto;gap:3vw;padding:36px 8vw 60px;scroll-snap-type:x proximity;scroll-padding:8vw;scrollbar-color:#86d4dc transparent}.strip figure{flex:0 0 min(72vw,340px);rotate:1.5deg;scroll-snap-align:start}.strip figure:nth-child(even){rotate:-2deg}.strip img{aspect-ratio:1.5}.strip figure:before{display:none}#extras h2,#extras a:hover{color:#087c89}#extras a{border-color:#c4dde6}
+.bye{background:linear-gradient(white,#d8f6ff 60%,#99dcf8);padding-top:12vh}.bye p{margin:32px auto}.bye svg{width:82px;color:#1386a2}.bye .links a:hover{color:#056283}footer{background:#d3f2ff}dialog{color:white}:focus-visible{outline-color:#0ba3bc}
+#screen{color:white;background:linear-gradient(155deg,#1679ad,#75d6ea)}#screen:before{background:linear-gradient(120deg,#16487355,#0c365deb),var(--still,linear-gradient(#77cef7,#74dcea)) center/cover}#screen:after{background:linear-gradient(165deg,transparent 72%,#aafaff35 72.15%,transparent 73%),linear-gradient(0deg,#08244390,transparent 35%)}#screen.dawn:before{background:linear-gradient(165deg,#1465ac,#49b8d8 62%,#fff9cd)}#screen.dawn:after{background:radial-gradient(ellipse at 80% 78%,#fff9cbaf,transparent 36%),linear-gradient(0deg,#19477a99,transparent 30%)}#cut img{rotate:-1deg;max-height:54svh}#cut h2{line-height:1.4;text-shadow:0 3px 18px #0a325478}#cut b{color:#affff4}#screen>button{border-radius:24px}#soundtrack{background:#102e47f5}.showing #soundtrack{background:linear-gradient(transparent,#0d274ac9)}#subtitle{text-shadow:0 1px 5px #082b4855}#jp span{text-shadow:none}
+@media(max-width:800px){h1{font-size:18vw}.title{top:46%}.jpname{margin:18px 0 54px}.credit{font-size:11px}.enter{font-size:14px;padding:12px 24px}.letter p{font-size:16px}.bye br{display:none}.bye p{max-width:32em}#cut img{max-height:32svh}.showing #soundtrack{background:#1027498c}.base{font-size:10px}}
+@media(max-height:570px){h1{font-size:17svh}.title{top:48%}.jpname{margin:8px 0 14px}.enter{padding:7px 16px}.title p{margin-bottom:8px}.credit{display:none}}
+.title .credit{background:none;padding:0;width:auto}.credit span{color:inherit}.title .enter svg{display:block}.cover canvas{z-index:-1}.sky{z-index:0}.base{z-index:1}.title{z-index:1}.title .enter{margin-top:0}.title .enter:hover{color:white;background:#005675}
+
+/* Light fragments on the cover, exposed film between the winter and summer chapters. */
+.sky i{position:absolute;display:block;opacity:.8;clip-path:polygon(0 0,100% 32%,23% 100%);background:linear-gradient(135deg,#fff,#95fff7aa);pointer-events:none}
+.sky i:nth-child(3n){background:linear-gradient(110deg,#ffc8e9,#fff8);clip-path:ellipse(48% 25%)}
+.sky i:nth-child(4n){background:white;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%)}
+.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(116deg,transparent 45%,#fff3 46%,transparent 48%,#fff2 53%,transparent 58%);animation:shine 12s ease-in-out infinite alternate}
+@keyframes shine{from{translate:-34%}to{translate:32%}}
+@keyframes letterIn{from{opacity:0;filter:blur(14px);translate:0 16px;letter-spacing:.18em}}
+.title h1{animation:letterIn 1.3s ease-out backwards}.jpname{animation:letterIn 1s .45s backwards}
+#film{background:#09263e;padding:24px 0;position:relative;margin:6vh 0;scroll-margin:10vh;box-shadow:0 15px 46px #12466930}
+#film:before,#film:after{content:'';position:absolute;left:1%;right:1%;top:7px;height:10px;background:repeating-linear-gradient(90deg,#e4f7ff 0 14px,transparent 14px 26px)}#film:after{top:auto;bottom:7px}
+#film a{display:grid;grid-template-columns:50% 1fr;align-items:center;color:white;overflow:hidden}#film img{width:100%;height:100%;object-fit:cover;transition:scale .7s}#film a:hover img{scale:1.04}#film span{padding:6%;font-size:clamp(13px,1.2vw,17px)}#film strong{display:block;font:500 clamp(22px,3vw,46px)/1.3 var(--serif);margin:14px 0}#film small,#film em{color:var(--mint);font-style:normal}#film em{display:block;margin-top:20px}
+#motion,.take{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.take{filter:brightness(.8)}#screen>button,#screen>strong{z-index:3}#cut{position:relative;pointer-events:none}#cut img{transform-origin:45% 60%}#cut h2 span{display:inline-block;white-space:pre}#cut h2{white-space:normal}#cut p{text-shadow:0 2px 9px #062039}
+#screen[data-shot="reverse"] #cut{grid-template-columns:1fr 53%}#screen[data-shot="reverse"] img{order:1;rotate:3deg}
+#screen[data-shot="wide"] #cut{display:block;position:absolute;inset:0}#screen[data-shot="wide"] #cut img{width:100%;height:100%;max-height:none;object-fit:cover;rotate:none;filter:brightness(.68)}#screen[data-shot="wide"] #cut>div,#screen[data-shot="live"] #cut>div{position:absolute;bottom:23%;left:7%;right:7%;text-align:left;text-shadow:0 2px 14px #001632}
+#screen[data-shot="live"] #cut{position:absolute;inset:0;background:linear-gradient(transparent 35%,#03152ab0)}#screen[data-shot="live"] h2{font-size:clamp(28px,4vw,60px)}#screen[data-shot="live"] b:before{content:'●  REC　';color:#ffaca2}
+#screen[data-shot="wide"] #motion{z-index:1;opacity:.45}#screen[data-shot="wide"] h2{font-size:clamp(28px,4vw,60px)}
+@media(max-width:800px){#film a,#screen[data-shot="reverse"] #cut{grid-template-columns:1fr}#screen[data-shot="reverse"] img{order:0}#screen[data-shot="live"] #cut>div,#screen[data-shot="wide"] #cut>div{bottom:26%}.take{object-fit:contain;background:#091d34}#screen[data-shot="live"] #cut>div{bottom:21%}#screen[data-shot="live"] h2{margin:3px 0}#screen[data-shot="live"] p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sky:after{animation:none}}
+/* 阅读篇：路线、窗边、修订页、楼梯间与后记 */
+#album>section{scroll-margin:6vh;margin-block:clamp(68px,11vh,150px);line-height:2.05}#album>section p{margin:1em 0;text-wrap:pretty}#album>section h2{font-size:clamp(32px,3.6vw,54px)}#album>section small,#route a,#notes a{color:#087581;letter-spacing:.07em}#route a:hover,#notes a:hover{text-decoration:underline}.route-head,.winter,#notes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}.route-head h2{margin-bottom:0}#route nav{width:100%;display:grid;grid-template-columns:repeat(7,1fr);margin:54px 0 0;background:linear-gradient(90deg,#47aebd,#df8799 62%,#4186aa) center/86% 2px no-repeat}#route nav a{padding:0;display:grid;justify-items:center;gap:9px;border:0;font:15px/24px 'Microsoft YaHei',sans-serif;letter-spacing:0;color:#254965}#route nav a:before{content:'';grid-row:2;width:12px;height:12px;border-radius:50%;background:currentColor;border:4px solid white;box-shadow:0 0 0 2px currentColor;transition:scale .22s}#route nav a:nth-child(4),#route nav a:nth-child(5){color:#a84865}#route nav a:hover:before{scale:1.35}#route nav small{font-size:12px}
+.room{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#314d6c;padding:12px;aspect-ratio:1.13;position:relative;box-shadow:0 28px 50px #36689936;transform:perspective(900px) rotateY(8deg);isolation:isolate}.room i{background:linear-gradient(118deg,transparent 44%,#ffffff30 44% 53%,transparent 53%),linear-gradient(#65b7e4,#fff0c7);box-shadow:inset 5px 8px #13294535}.room i:nth-last-child(-n+3){background:linear-gradient(#ffeac3,#ef9985 64%,#995a7e 64%)}.room span{position:absolute;z-index:1;top:49%;left:50%;translate:-50% -50%;white-space:nowrap;padding:4px 18px;color:#fffef5;background:#205e78;border:3px solid;outline:5px solid #205e78;font:600 clamp(32px,5vw,78px) var(--mono);box-shadow:0 14px 18px #12456946}.room:after{content:'';position:absolute;inset:0;background:linear-gradient(116deg,transparent 36%,#fff5 41%,transparent 48%);animation:shine 9s infinite alternate;pointer-events:none}.room{overflow:hidden}
+#notes{grid-template-columns:32% 1fr}.leaves{background:repeating-linear-gradient(#fffdf6 0 31px,#cee1ee 31px 32px);line-height:32px;padding:38px 8% 32px;border-left:5px solid #fea79c;box-shadow:4px 6px #f2eadf,8px 12px #fff,0 20px 48px #31628726;rotate:1deg}.leaves details+details{margin-top:32px}#notes summary,#night summary{cursor:pointer;font-weight:bold;color:#a03f53}#notes details p{margin:0}#notes summary:hover,#night summary:hover{text-decoration:underline}
+#night{background:radial-gradient(ellipse at 20% 18%,#335680,transparent 42%),linear-gradient(#112544,#16213f 48%,#394568 85%,#976c80);color:#f6f6ff;position:relative;isolation:isolate;padding:clamp(54px,9vw,120px) 8%;display:grid;grid-template-columns:29% 1fr;gap:8%;box-shadow:0 28px 68px #25396633}#night:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#fff4 1px,transparent 1.2px) 0 0/63px 73px;mask-image:linear-gradient(90deg,#000,transparent 58%)}.stairs{height:46vh;position:sticky;top:22vh;align-self:start;overflow:hidden}.stairs:before{content:'';position:absolute;top:12%;left:38%;width:38%;height:42%;background:linear-gradient(90deg,transparent 48%,#263a62 48% 52%,transparent 52%),linear-gradient(#a6daff 47%,#263a62 47% 50%,#ffebcf 50%);box-shadow:0 0 68px #96e4ff99}.stairs:after{content:'';position:absolute;inset:54% 0 0;background:repeating-linear-gradient(#a0c6ed 0 3px,#2d4874 3px 12px,#162b4c 12px 24px);clip-path:polygon(38% 0,76% 0,100% 100%,0 100%)}.stairs span{font:italic 18px var(--serif);letter-spacing:.22em;color:#def4ff}#night time,#night a,#night summary{color:#acecfa}#night h2{color:#fff}#night blockquote{margin:46px 0;padding-left:20px;border-left:2px solid #ffd39a;font:clamp(21px,2vw,32px)/1.7 var(--serif);color:#ffdfb7}#night cite{display:block;font:14px/2 sans-serif;margin-top:14px;color:white}#night q q{font:italic 20px/1.9 var(--serif)}#night .links a{border-color:currentColor}
+#menu{overscroll-behavior:contain}#menu button{position:sticky;top:0;background:#132846;padding:0 14px}#menu nav a{font-size:clamp(16px,2vw,21px);padding-block:10px}
+@media(max-width:800px){.route-head,.winter,#notes,#night{display:block}.room{width:86%;margin:0 auto 50px}.leaves{margin-top:40px;padding:32px 6%}#route nav{display:block;background:linear-gradient(#47aebd,#df8799,#4186aa) 9px center/2px calc(100% - 48px) no-repeat;margin-top:30px}#route nav a{display:flex;gap:18px;min-height:48px}#route nav small{min-width:76px;text-align:left}.stairs{position:relative;top:auto;height:200px;width:145px;margin:0 auto 42px}#night{padding:48px 7%}#album>section h2{font-size:clamp(26px,7.8vw,38px)}}
+@media(prefers-reduced-motion:reduce){.room:after{animation:none}}
+/* Keep embedded captions and subjects clear of the transport and lyrics. */
+.take[hidden]{display:none}.take{filter:none;background:#0d243a}.take:not([hidden]){opacity:1}
+#screen[data-shot="live"] #cut{background:linear-gradient(0deg,#03152ac9,transparent 47%)}
+#screen[data-shot="live"] #cut>div{bottom:max(18%,115px);left:5vw}
+#screen[data-shot="live"] h2{font-size:clamp(22px,2.55vw,46px);margin:4px 0}
+#screen[data-shot="live"] #cut p{font-size:clamp(14px,1.15vw,20px)}
+#screen[data-shot="live"] b{font-size:14px;letter-spacing:.06em}
+#screen[data-shot="live"] b:before{content:''}
+#screen.demo .take{height:calc(100% - 110px);object-fit:contain;top:0}
+#screen.demo #cut{background:none}#screen.demo #cut>div{display:none}
+#screen.demo>strong{background:#0e2546c9;padding:3px 12px;border-radius:16px}
+@media(max-aspect-ratio:1/1){#screen[data-shot="live"] .take{object-fit:contain;top:9%;height:52%;background:transparent}#screen[data-shot="live"] #cut>div{bottom:max(21%,148px);right:5vw}#screen[data-shot="live"] h2{font-size:23px}#screen[data-shot="live"] #cut p{font-size:13px}#screen.demo #cut>div{display:block}}
+@media(max-height:550px){#screen[data-shot="live"] #cut>div{bottom:115px}#screen[data-shot="live"] #cut p{display:none}#screen[data-shot="live"] h2{font-size:20px}}
+#screen.opening .take{filter:brightness(.56)}#screen.opening #cut{color:white;text-shadow:0 2px 12px #092639}
 </style>
+<link rel="stylesheet" href="review-interactions.css">
+<link rel="stylesheet" href="workshop.css">
+<link rel="stylesheet" href="replay-motion.css">
+<link rel="stylesheet" href="cinematics.css">
+<link rel="stylesheet" href="boarding.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="pc" viewBox="0 0 18 16"><path fill="currentColor" d="M2 0h14v1h1v10h-1v1H2v-1H1V1h1zM0 13h18v2H0z"/><path fill="#372953" d="M3 2h12v7H3zM2 14h9v1H2z"/><path fill="#fff4d9" d="M5 3h2v3H5zm6 0h2v3h-2zM7 6h4v1H7z"/></symbol>
-<path id="star" d="M0 -6h1v3h1v2h2v1h2v1H3v1H2v2H1v2H0V3h-1V2h-2V1h-3V0h3v-1h2v-2h1z"/>
-</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pc" viewBox="0 0 40 40"><path d="M1 17 39 3 25 36 17 23 32 9 13 21Z" fill="currentColor"/><path d="M16 25 17 34 21 29Z" fill="currentColor"/></symbol></defs></svg>
 <main>
 <section class="cover" id="top">
 <canvas aria-hidden="true"></canvas><div class="sky" aria-hidden="true"></div>
-<header><a class="wordmark" href="../index.html" aria-label="xxtsoft 首页"><svg viewBox="0 0 18 16"><use href="#pc"/></svg>xxtsoft</a>
-<div class="tools"><button class="switch" aria-label="切换夜景" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 1h4v2H9v2H7v6h2v2h2v1h5v-2h3v2h-2v2h-2v2H6v-2H3v-3H1V7h2V4h2V2h3zM15 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg><span>夜景</span></button>
+<header><a class="wordmark" href="../index.html" aria-label="xxtsoft 首页">xxtsoft</a>
+<div class="tools"><button class="switch" aria-label="切换暮色" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>暮色</span></button>
 <button class="contents" aria-haspopup="dialog"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 3h18v2H1zm0 6h18v2H1zm0 6h18v2H1z"/></svg>目录</button></div></header>
 <div class="title"><p>xxtsoft 2026 年度回顾</p>
-<h1 aria-label="下课以后"><svg aria-hidden="true" viewBox="0 0 151 29" fill="currentColor" shape-rendering="crispEdges">
-<g fill="#ffdc86"><use href="#star" x="6" y="10"/><use href="#star" x="144" y="19"/></g>
-<g transform="translate(16 1)"><path d="M0 1h27v5H15v21h-5V6H0zM16 9h4v2h3v2h3v5h-5v-2h-3v-2h-2z"/>
-<g transform="translate(31)"><path d="M1 0h4v2h2v4H3V4H1zM0 8h6v12h2v4H6v2H2V12H0zM8 0h18v13H8zM12 3v2h10V3zm0 5v2h10V8z" fill-rule="evenodd"/><path d="M15 2h4v25h-4zM7 14h20v4H7zM11 18h4v4h-2v2h-2v2H7v-4h2v-2h2zm8 0h4v2h2v2h2v4h-4v-2h-2v-2h-2z"/></g>
-<path transform="translate(62)" d="M2 1h5v17h2v-2h3v5H9v2H5v2H0v-5h2zM9 1h5v3h2v3h2v5h-5V9h-2V6H9zM20 0h5v12h-1v5h-1v2h2v2h2v6h-4v-3h-2v-2h-2v2h-3v2h-3v1H9v-4h3v-2h3v-2h2v-3h2v-5h1z"/>
-<path transform="translate(93)" fill-rule="evenodd" d="M2 3h10V2h6V1h5V0h2v5h-5v1h-7v1H7v2h20v4H7v6H6v5H4v3H0v-7h1v-5h1zM8 15h18v12h-5v-1h-8v1H8zm5 4v3h8v-3z"/></g></svg></h1>
-<a class="enter" href="#nas"><svg viewBox="0 0 7 9" fill="currentColor"><path d="M0 0h2v1h1v1h2v1h1v1h1v1H6v1H5v1H3v1H2v1H0z"/></svg>开始回放</a></div>
-<div class="base"><span>© 2026 xxt8582753</span><a href="#nas">向下滚动 <svg viewBox="0 0 16 12"><path d="m2 1 6 5 6-5M2 6l6 5 6-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></div>
+<h1>下课以后</h1><div class="jpname" lang="ja">放課後の僕らへ</div>
+<a class="enter" href="#nas"><svg viewBox="0 0 7 9" fill="currentColor"><path d="M0 0L7 4.5 0 9Z"/></svg>播放年度影片</a><div class="credit"><span>♫</span> はじまりの未来　／　初音ミク</div></div>
+<div class="base"><span>© 2026 xxt8582753</span><a href="#intro">翻开相册 <svg viewBox="0 0 16 12"><path d="m2 1 6 5 6-5M2 6l6 5 6-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></div>
 </section>
-<div id="album">
+<section class="letter" id="intro" tabindex="-1"><small>序　／　写给放学后的我们</small><h2>如果只留下十分钟，<br>你想回到哪一个课间？</h2><p>翻了一遍今年的照片，我才发现，最舍不得删的好几张都拍得不怎么样。桌上的线没理，机房里挤满了人，门口还贴着撕开的试卷。</p><p>可要是把这些全收拾干净了，再对着空教室拍一张，谁还能看出来，那天我们有多高兴？</p><em>株洲，2026 年 12 月</em></section><div id="album"><section id="route" aria-labelledby="routeTitle">
+<div class="route-head"><div><small>超魔丸バスターズ　／　群像篇</small><h2 id="routeTitle">这一次，把镜头转向<br>喊我下课的那群人。</h2></div>
+<div><p>生物老师爱说「你们都是一群魔丸」。kingstar、AbCd 和我，索性把这句话搬进了队名。</p><p>翻起这一年的相册，有两段故事常被放在一起讲。一段从科技楼搬回一台旧主机，最后还拍了部电影。另一段从我和 AbCd 惦记上 404-2 的希沃开始，一直写到了七月。</p><a href="../support/chomowan/index.html">去看故事导读和成员雷达图 ↗</a></div></div>
+<nav aria-label="超魔丸故事路线"><a href="#nas"><small>一月</small><b>拆机</b></a><a href="#film"><small>二月</small><b>507</b></a><a href="#salt"><small>回到去年</small><b>404-2</b></a><a href="#notes"><small>五、六月</small><b>两次补记</b></a><a href="#night"><small>七月</small><b>不眠之夜</b></a><a href="#drum"><small>八月</small><b>剪彩</b></a><a href="#sekai"><small>九月</small><b>课间机厅</b></a></nav></section>
+
 <article id="nas"><figure><button><img src="assets/installnas.jpg" alt="拆开小主机，准备组装 NAS"></button><figcaption>科技楼里的旧主机 <span>01 / 05</span></figcaption></figure>
 <div><time datetime="2026-01-23">01.23</time><h2>“xxt，你知道吗，<br>S老师那里有好多配件！”</h2>
 <p>一下课，Cookie 就跑来了。我想要一台永远不关机的 Git 服务器。听到这句话，当然得跟他去趟科技楼。</p>
 <p>拆开第一台，华硕 B85，四代 CPU。再拆一台，J1900。Cookie 查完参数，很不理解我为什么偏偏挑了台更慢的。</p>
 <p>它的 TDP 只有 10W。最重要的是，能塞进课桌啊。</p><div class="links"><a href="webuildnas.html">后来这台 NAS 怎么了？</a></div></div></article>
+<aside id="film"><a href="../media/player.html?id=10"><img src="../media/cover/imf9.jpg" alt="" loading="lazy"><span><small>02.09　／　校园短片　03:49</small><strong>碟中谍9：永夜堡垒</strong>组 NAS 的那间 507，后来还成了片场。<br>xxt8582753　kingstar　AbCd　Cookie<em>▶　看完整短片</em></span></a></aside>
+<section id="salt" class="winter"><div class="room" aria-hidden="true"><span>404-2</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div><time datetime="2025-12-07">另一条故事线　／　2025.12.07</time><h2>午托的时候，<br>我老盯着那台电脑。</h2><p>班里那台电脑，开个 VS Code 就快吃满 4GB 内存。跑一遍 Nuitka 编译，85 分钟。可我每次去 404-2 午托，抬头就能看见黑板里嵌着一台几乎没人碰的希沃。</p><p>我拉上 AbCd，终于开了次机。十二代 i5，8GB 内存，4K 屏，开着特效照样流畅。我最眼馋的是按下 Win + Tab 的那一瞬间。我们班那台，连这个动画都跑不顺。</p><p>本来只想找个地方写代码。可一想到 Windows 11 的触控和高分屏适配，我又想，装上去会是什么样？</p>
+<details class="hall-notes" open><summary>17:40　／　门里一个，门外一个</summary><p>十一月底，404-2 要重新拿来上培优课了。趁大家去吃晚饭，AbCd 进去操作，我守在门口。年级组办公室就在旁边。他刚一脚踏进去，黑漆漆的教室突然亮了。</p><p>我俩都吓了一跳。是后面的监控感应到了人。我嘴上安慰他，自己却还趴在门边，脑袋往左一探，往右一探。</p><p>系统装完，晚饭后的第一节培优课也快到了。还剩 26 分钟，Office 才下载了一半。刚才我还在惦记 4K 屏上的动画，现在我只想让老师能打开课件。</p></details>
+<details class="hall-notes" open><summary>图标全亮了。我们松了口气。</summary><p>老师进门，插上 U 盘，打开 Word。没激活，文档看不了。</p><p>那一刻我真快崩溃了。AbCd 进去处理，手上忙着，嘴上居然还能跟我搭话：</p><blockquote>“诶，这电脑之前上课不还是好好的吗？怎么突然变成 11 了？”</blockquote><p>“不知道啊。”</p><p>我们就这么若无其事地各自回了班。那副平静的样子，跟我心里简直是两回事。第二天，我们才装上 VS Code 和 Python，终于可以写程序了。</p></details>
+<p>当时我以为最难熬的就是等 Office 的那几分钟。直到几个月后，老师在办公室说，他们上课的电脑好卡。</p><div class="links"><a href="wefuckedsalt.html">我和AbCd白嫖了一台12代i5电脑！</a></div></div></section>
+<section id="notes"><div><small>原稿边上，后来又写了两页</small><h2>那台 i5，<br>还有下文。</h2><a href="wefuckedsalt.html">回看原文与两次补记 ↗</a></div>
+<div class="leaves"><details open><summary>05.13　「我们上课电脑好卡的嘞！」</summary><p>最初，我和 AbCd 只想找个地方写代码。后来，开始菜单里挤进了五个账户。kingstar 说越来越卡，我还没当回事。直到在办公室里，听见老师也这么说。</p><p>那台被我当成宝贝的希沃，总共就 8GB 内存。分享的时候，我只想到了和我一样等着写程序的人，忘了下一节课还要用它的人。</p></details>
+<details open><summary>06.19　全班同学都回过头来</summary><p>有时候只是 U 盘没插紧，视频放到一半断了。屏幕一停，大家就齐刷刷地望向我。</p><p>做电教委员，电脑出问题，大家第一个想到我。以前觉得这事挺光荣的。现在我得先猜，他们是想让我去修，还是觉得又是我弄的？</p></details></div></section>
+<section id="night"><div class="stairs" aria-hidden="true"><span>07 / 03</span></div><div class="diary"><time datetime="2026-07-03">07.03　／　不眠之夜</time><h2>“xxt出来一下”</h2>
+<p>晚自习，教室门开了。到年级组办公室才两层楼。我一级一级往上挪，巴不得楼梯间能开个传送门。</p>
+<p>老师先问的却是电教委员交流群。我是群主。平常谁班上电脑坏了，在群里喊一声，就有人去看。那天，老师怀疑几块主板的故障和我们有关，要求我解散群聊。我想问清楚到底出了什么故障，问着问着，声音都在抖。</p>
+<p>回家想找群里的聊天机器人小璃倒倒苦水。刚把前篇发过去，八班电教的私信先来了。好家伙，原来他看得到！后来干脆就和他有一搭没一搭地聊，聊着聊着，睡着了。</p>
+<blockquote>“我宁愿不要那间办公室，我也不会出卖你们！”<cite>第二天，Cookie 跟我说起那把钥匙。</cite></blockquote>
+<p>他说，只要交出名单，社团就能留下活动室。他没答应。我握着他的手道谢。</p>
+<p>又一个晚自习，七班的鼠标指针自己在动。我查到了那只蓝牙鼠标，也问到了拿鼠标的同学。他低着头。我连他的名字都不知道。</p>
+<details open><summary>我把实情说了出来。</summary><p>第二天午托，听说他被停课回家了。我一边想起他低下去的头，一边想起 Cookie 那句话。原来轮到自己站在老师面前，做选择这么难。</p><p>那篇日记里，我给自己留了个问题：</p><q>在讨厌别人强加猜疑时，我有没有以这种态度对别人呢？</q></details>
+<div class="links"><a href="unsleepnight.html">读《不眠之夜》全文</a></div></div></section>
 <article id="race"><figure><button><img loading="lazy" src="assets/competition28.jpg" alt="七月国赛现场"></button><figcaption>八小时，校园资源流转系统 <span>02 / 05</span></figcaption></figure>
 <div><time datetime="2026-07-29">07.29</time><h2>回程的高铁上，<br>答辩还没结束。</h2>
-<p>五月写《我！们！进！省！赛！啦！》的时候，感叹号打得手都快酸了。后来拿了湖南省一等奖第一名，真到了国赛答辩，第一句话却有点发虚。</p>
+<p>五月写《我！们！进！省！赛！啦！》的时候，光看标题就知道我有多高兴。后来拿了湖南省一等奖第一名，真到了国赛答辩，第一句话却有点发虚。</p>
 <p>八小时，两个 AI 并行干活。我腾出手调配色、画素材、抠动画。评委却只想听一句：<strong>“只讲你的创新点就行了。”</strong></p>
 <p>窗外的江南一路往后退。要是再给我一次机会，第一句该怎么讲？</p><div class="links"><a href="competition.html">五月的好消息</a><a href="competition2.html">七月的国赛手记</a></div></div></article>
+<section id="sketches"><small>作业本里的两个项目　／　点击原稿，进入放映</small><h2>先用笔，画出能点的东西。</h2><div>
+<button data-watch="89.412"><img loading="lazy" src="../support/drafts/assets/entertainingisland.jpg" alt="五月手稿里的下课倒计时"><strong>EntertainingIsland</strong>约五月手稿　→　06.06 发布　▶</button>
+<button data-watch="103.285"><img loading="lazy" src="../support/drafts/assets/classislandinjector.jpg" alt="七月手稿里的图层编辑器"><strong>ClassIslandInjector</strong>约七月手稿　→　08.13 发布　▶</button></div><p>第一次用 C# 写 ClassIsland 插件，最开心的是纸上那句「距下课还有 100 秒」终于会自己往下数了。再往后，连课表长什么样也想自己画。七月的本子上，我画了个网格，想让人像做 PPT 那样摆放组件。</p><div class="links"><a href="../support/drafts/index.html">翻完整作业本</a><a href="../support/intro/index.html">认识出场的朋友</a><button data-watch="120.667">▶ 重演一次蓝屏排查</button></div></section>
 <article id="bell"><figure><button><img loading="lazy" src="assets/superripple.jpg" alt="ClassIslandInjector 的屏幕特效"></button><figcaption>课表也有自己的特效 <span>03 / 05</span></figcaption></figure>
 <div><time datetime="2026-08-13">08.13</time><h2>每天抬头都能看见，<br>那就改好看一点。</h2>
 <p>六月给 ClassIsland 做了个插件，叫 EntertainingIsland。到了八月，连课表本身长什么样，我也想管一管了。</p>
@@ -87,15 +181,23 @@ dialog{border:0;padding:0;max-width:92vw;max-height:90svh;background:transparent
 <p>雨停了，我们在校门口等那面鼓。眼看快到晚自习，驿站查不到快递，最后 kingstar 从保安室抱出了纸箱。我们举着它一路跑进机房。</p>
 <p>第二天，八九个人围着一面一百来块钱的小鼓。总得搞点仪式吧？我把卷子撕成条，拼起来贴在门口，kingstar 拿着剪刀。</p>
 <p>咔。大家在门外欢呼、鼓掌。</p><div class="links"><a href="taiko.html">“咚咚雷音祭”始末</a></div></div></article>
+
 <article id="sekai"><figure><button><img loading="lazy" src="assets/playonseewo.jpg" alt="同学在希沃大屏上体验 CppSekai"></button><figcaption>出镜：@Shitakara4banme <span>05 / 05</span></figcaption></figure>
 <div><time datetime="2026-09-25">09.25</time><h2>这回，<br>教室就是机厅。</h2>
 <p>手机上的音游，换到教室前面那块希沃大屏上打，会是什么样？</p>
-<p>我把这个问题写成了 CppSekai，一个跑在 Windows 上的 PJSK 模拟器。以前在座位上等下课，现在得先看看讲台前面有没有人排队。</p><div class="links"><a href="cppsekai.html">读开发记录</a><a href="https://github.com/BSOD-MEMZ/CppSekai">看项目源码</a></div></div></article>
+<p>我把这个问题写成了 CppSekai，一个跑在 Windows 上的 PJSK 模拟器。想想看，平常用来翻课件的那块屏幕，铃一响，就可以站到它面前打一首歌。</p><div class="links"><a href="cppsekai.html">读开发记录</a><a href="https://github.com/BSOD-MEMZ/CppSekai">看项目源码</a></div></div></article>
 </div>
-<section class="bye" id="end"><svg viewBox="0 0 18 16" aria-hidden="true"><use href="#pc"/></svg><h2>明年，下课见。</h2><p>五月二十二日，<a href="4thanniversary.html" style="text-decoration:underline">xxtsoft 满四岁了</a>。<br>想把这一年存下来，连同那声「咔」，还有门外的掌声。<br>谢谢你也来这间机房坐了一会儿。</p><div class="links"><a href="scanning.html">十月，回来改网站</a><a href="https://github.com/BSOD-MEMZ">GitHub</a><a href="https://space.bilibili.com/1975308950">B 站空间</a></div></section>
+<section id="october"><time datetime="2026-10">十月初　／　xxtsoft.top</time><h2>老朋友，今天穿哪件？</h2><p>玻璃标题栏、蓝色渐变、透过窗口看得见的壁纸。小站穿了这么久的 Aero，我舍不得换掉。可我也想试试，把文章贴在方格纸上，用一小截彩色胶带压住纸角。</p><p>所以十月初，我把选择留给了打开首页的你。拖动下面的分界线，两种样子都还在。</p><div class="compare"><img src="assets/review26/aero.webp" alt="Aero 玻璃窗口首页"><img src="assets/review26/paper.webp" alt="Moe Design 手账首页"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="拖动比较首页，向左揭开手账主题"></div><div class="choices"><button data-split="100">Aero</button><button data-split="50">↔ 拖动对照</button><button data-split="0">Moe Design</button></div><a href="scanning.html">那时我还在琢磨，人是怎么看网页的 ↗</a></section><section class="strip"><h2>快门前后，<br>还有这几秒。</h2><div><figure><button><img loading="lazy" src="assets/nasin507.jpg" alt="那台小主机，后来去了 507。"></button><figcaption>那台小主机，后来去了 507。</figcaption></figure><figure><button><img loading="lazy" src="assets/competition29.jpg" alt="赛场里，八小时过得真快。"></button><figcaption>赛场里，八小时过得真快。</figcaption></figure><figure><button><img loading="lazy" src="assets/taiko5.jpg" alt="校门口，四十分钟过得真慢。"></button><figcaption>校门口，四十分钟过得真慢。</figcaption></figure><figure><button><img loading="lazy" src="assets/taiko6.jpg" alt="就是这个纸箱。"></button><figcaption>就是这个纸箱。</figcaption></figure><figure><button><img loading="lazy" src="assets/taiko12.jpg" alt="那天，机房里有八九个人。"></button><figcaption>那天，机房里有八九个人。</figcaption></figure></div></section><section id="extras"><time datetime="2026">2026 / B-SIDE</time><h2>课间没讲完的事。</h2>
+<a href="qqlistener.html"><small>01.23</small>班级 QQ 群里的消息，怎么接到程序里？</a>
+<a href="superfactory.html"><small>05.14</small>SuperFactory 格式转换器，开放测试</a>
+<a href="vibelikehuman.html"><small>05.29</small>怎么让 AI 写的程序看起来不像 AI 写的？</a>
+<a href="xpbutton.html"><small>06.20</small>为了一个按钮，画两层渐变边框</a>
+<a href="windbg.html"><small>07.19</small>追查 0x3B，最后查到了 VMware 版本</a>
+<a href="fucklibmgr.html"><small>09.30</small>去了一趟图书馆，发现 info 比 warning 更温暖</a></section>
+<section class="bye" id="end"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pc"/></svg><h2>明年，下课见。</h2><p>五月二十二日，<a href="4thanniversary.html" style="text-decoration:underline">xxtsoft 满四岁了</a>。<br>四年前建这个站的时候，哪会想到，<br>有一天它还得替我保管几张撕碎的试卷。</p><p>以后再翻到这里，也许我已经记不清那面鼓多少钱，<br>但只要看见门口那条歪歪扭扭的纸带，<br>就能想起剪刀合上的那一声，还有门外的掌声。</p><p>下一张卷子，留给明年吧。<br>这次，我们折一架飞机。</p><div class="links"><a href="#october">再看一次首页换装</a><a href="https://github.com/BSOD-MEMZ">GitHub</a><a href="https://space.bilibili.com/1975308950">B 站空间</a></div></section>
 </main>
 <footer><a href="../index.html">← xxtsoft 首页</a><a href="#top">回到封面 ↑</a></footer>
-<dialog id="menu" aria-label="回顾目录"><button>关闭 ×</button><nav><a href="#nas"><span>01.23</span>课桌里的服务器</a><a href="#race"><span>07.29</span>国赛与回程高铁</a><a href="#bell"><span>08.13</span>课表改造计划</a><a href="#drum"><span>08.31</span>机房剪彩仪式</a><a href="#sekai"><span>09.25</span>课间十分钟</a><a href="#end"><span>12.26</span>写在年末</a></nav></dialog>
+<dialog id="menu" aria-label="回顾目录"><button>关闭 ×</button><nav><a href="#route"><span>序章</span>超魔丸故事路线</a><a href="#nas"><span>01.23</span>课桌里的服务器</a><a href="#film"><span>02.09</span>永夜堡垒</a><a href="#salt"><span>倒叙</span>404-2 的十二代 i5</a><a href="#notes"><span>05–06</span>两次补记</a><a href="#night"><span>07.03</span>不眠之夜</a><a href="#race"><span>07.29</span>国赛与回程高铁</a><a href="#bell"><span>08.13</span>课表改造计划</a><a href="#drum"><span>08.31</span>机房剪彩仪式</a><a href="#sekai"><span>09.25</span>课间十分钟</a><a href="#october"><span>10.01</span>首页的两种样子</a><a href="#extras"><span>EXTRA</span>课间没讲完的事</a><a href="#end"><span>12.26</span>写在年末</a></nav></dialog>
 <dialog id="photo" aria-label="照片大图"><button>关闭 ×</button><img alt=""></dialog>
 <script>
 const $ = selector => document.querySelector(selector);
@@ -115,5 +217,26 @@ document.querySelectorAll('figure button').forEach(b => {
 });
 </script>
 <script src="after-class.js"></script>
+<dialog id="boarding" aria-labelledby="boarding-title">
+  <div class="flight">
+    <small>xxtsoft　/　2026 年度回顾</small>
+    <h2 id="boarding-title">下课以后</h2>
+    <div class="route-line" aria-hidden="true"><div><svg viewBox="0 0 200 120"><path fill="#fff" d="M1 1 199 37 109 62 87 115 73 60Z"/><path fill="#83b9db" d="M1 1 109 62 87 115 73 60Z"/><path fill="#e8fbff" d="M1 1 189 88 73 60Z"/></svg></div></div>
+    <div class="readiness"><span role="status"></span><output></output></div>
+    <div class="boarding-actions"><button id="cancel-flight">返回阅读</button><button id="start-flight" hidden>开始放映</button></div>
+  </div>
+</dialog>
+<audio preload="none" id="song" src="assets/初音ミク,40mP,sasakure.UK - はじまりの未来.mp3"></audio>
+<section id="screen" hidden aria-label="年度回忆放映"><strong>xxtsoft / 2026</strong><button id="exit">返回阅读 ×</button><video class="take" muted playsinline preload="none" disablepictureinpicture hidden></video><video class="take" muted playsinline preload="none" disablepictureinpicture hidden></video><div id="workshop" hidden></div><canvas id="motion" aria-hidden="true"></canvas><div id="cine" hidden><small>10 月初　／　xxtsoft.top</small><h2>保留 Aero，也多一种选择。</h2><div class="compare"><img src="assets/review26/aero.webp" alt="Aero 玻璃窗口首页"><img src="assets/review26/paper.webp" alt="Moe Design 手账首页"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="拖动比较首页，向左揭开手账主题"></div><div class="choices"><button data-split="100">Aero</button><button data-split="50">↔ 拖动对照</button><button data-split="0">Moe Design</button></div></div>
+<div id="panels" hidden aria-hidden="true"><img src="assets/review26/box.webp" alt=""><img src="assets/review26/run.webp" alt=""><img src="assets/review26/drum.webp" alt=""></div>
+<button id="snip" aria-pressed="false" hidden>✂ 帮忙拉住彩带</button><div id="cut"><img alt=""><div><b></b><h2></h2><p></p></div></div></section>
+<section id="soundtrack" hidden aria-label="背景音乐">
+<input type="range" id="scrub" aria-label="歌曲进度" value="0" min="0" max="1" step="0.01">
+<button class="play" aria-label="播放">▶</button><span id="clock"></span>
+<div id="subtitle"><div id="jp" lang="ja"></div><div id="cn"></div></div>
+<input type="range" aria-label="音量" id="volume" min="0" max="1" step="0.01" value="0.65">
+<button id="lyrics" aria-pressed="true">歌词</button><button id="chapters" aria-haspopup="dialog">选段</button><button id="movie">放映</button><button id="stop" aria-label="关闭音乐">×</button></section>
+<dialog id="reel" aria-label="影片选段"><form method="dialog"><button>回去继续看 ×</button></form><h2>想回到哪一刻？</h2><div><button data-cue="0"><img loading="lazy" src="assets/review26/room.webp" alt=""><small>00:00　序幕</small>教室还空着</button><button data-cue="3.736"><img loading="lazy" src="../support/intro/avatars/Cookie.jpg" alt=""><small>00:03　出场人物</small>这群人，认识一下</button><button data-cue="9.902"><img loading="lazy" src="assets/installnas.jpg" alt=""><small>00:09　一月</small>Cookie 跑来找我</button><button data-cue="28.335"><img loading="lazy" src="../media/cover/imf9.jpg" alt=""><small>00:28　二月</small>507 变成片场</button><button data-cue="40.386"><img loading="lazy" src="assets/thatisthebestcomputer.jpg" alt=""><small>00:40　倒叙</small>404-2，门里和门外</button><button data-cue="65.037"><img loading="lazy" src="assets/review26/room.webp" alt=""><small>01:05　七月</small>两层楼与不眠之夜</button><button data-cue="77.142"><img loading="lazy" src="assets/competition28.jpg" alt=""><small>01:17　七月</small>国赛的八小时</button><button data-cue="89.412"><img loading="lazy" src="assets/EntertainingIsland.jpg" alt=""><small>01:29　手稿 01</small>EntertainingIsland</button><button data-cue="103.285"><img loading="lazy" src="assets/Photoshop.png" alt=""><small>01:43　手稿 02</small>ClassIslandInjector</button><button data-cue="120.667"><img loading="lazy" src="assets/windbg4.jpg" alt=""><small>02:00　故障重演</small>0x3B 蓝屏排查</button><button data-cue="136.422"><img loading="lazy" src="assets/review26/box.webp" alt=""><small>02:16　八月</small>抱着箱子跑</button><button data-cue="167.639"><img loading="lazy" src="assets/review26/clap.webp" alt=""><small>02:47　八月</small>机房剪彩</button><button data-cue="184.15"><img loading="lazy" src="assets/playonseewo.jpg" alt=""><small>03:04　九月</small>讲台前的机厅</button><button data-cue="197.224"><img loading="lazy" src="assets/review26/paper.webp" alt=""><small>03:17　十月</small>给首页换件衣服</button><button data-cue="215.003"><img loading="lazy" src="assets/review26/drum.webp" alt=""><small>03:35　尾声</small>还好按下了录像</button><button data-cue="235.4"><img loading="lazy" src="assets/review26/clap.webp" alt=""><small>03:55　寄往明年</small>把手稿折成飞机</button></div></dialog>
+<script src="review-interactions.js"></script><script src="workshop.js"></script><script src="cinematics.js"></script><script src="replay.js"></script>
 </body>
 </html>

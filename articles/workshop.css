@@ -1,0 +1,64 @@
+/* The notebook scenes keep the transport, lyrics and exit in their own safe area. */
+.in-studio #cut,.in-studio #motion{display:none}
+#workshop{position:absolute;inset:0;z-index:1;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 74% 38%,#2689a0,transparent 62%),linear-gradient(123deg,#084472,#133657 70%);color:white;line-height:1.5}
+#workshop:before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#fff1 1px,transparent 1px),linear-gradient(#fff1 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(130deg,black,transparent 75%);transform:rotate(-8deg) scale(1.4)}
+#workshop>div{position:absolute;inset:10% 7% max(19%,125px);margin:auto}
+#workshop small,#workshop output{font-size:clamp(13px,1.09vw,18px)}
+#workshop small{color:#aeffef;letter-spacing:.12em}
+#workshop h2{margin:10px 0;font-family:'Trebuchet MS','Microsoft YaHei',sans-serif;font-weight:800;font-size:clamp(28px,4.2vw,80px);letter-spacing:-.036em}
+#workshop p{font-size:clamp(16px,1.55vw,25px);margin:10px 0 22px}
+#workshop button{border:1px solid #ffffff70;border-radius:40px;padding:9px 18px;min-height:40px;background:#10335670;font-size:clamp(14px,1.1vw,20px);transition:background .2s,color .2s,box-shadow .2s}
+#workshop button:is(:hover,[aria-pressed=true]),#workshop .boot,#workshop .fold button{background:var(--mint);color:#073853;border-color:transparent;box-shadow:0 4px 26px #4ae9d346}
+#workshop .cast,#workshop .fold{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cast>div{display:flex;gap:2.4vw;margin:4svh auto;justify-content:center}
+#workshop .cast button{border-radius:3px;padding:9px 9px 15px;background:white;color:#154e6e;font:italic bold clamp(14px,1.63vw,28px) Georgia,serif;rotate:-6deg;transform:translateY(calc(var(--lift)*100px));opacity:calc(1 - var(--lift));box-shadow:0 12px 24px #082b4a66;transition:scale .25s,rotate .25s}
+#workshop .cast button:nth-child(even){rotate:5deg}#workshop .cast button[aria-pressed=true]{rotate:0deg;scale:1.11;background:#b5fff1;z-index:2}
+.cast img{display:block;width:min(15vw,24svh);aspect-ratio:1;object-fit:cover;margin-bottom:10px}
+#workshop .cast h2{font-size:clamp(22px,2.6vw,48px)}
+.desk,.diagnosis{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);align-items:center;gap:6%;max-width:1460px;grid-template-rows:minmax(0,1fr)}
+.notebook{justify-self:center;width:min(100%,41svh);position:relative;transform:translateX(calc((var(--open) - 1)*40%)) rotate(-5deg);box-shadow:-9px 8px #f3e4c1,-13px 12px #fffcf3,0 22px 50px #06244180;opacity:var(--open)}
+.notebook:before{content:'';position:absolute;left:29%;top:-2%;width:41%;height:6%;background:repeating-linear-gradient(55deg,#ffe590ed 0 6px,#ffd783ef 6px 12px);rotate:4deg}
+.notebook img{display:block;width:100%}.notebook i{position:absolute;bottom:4%;right:-4%;background:#ffda79;color:#513b21;rotate:3deg;font-size:clamp(11px,1vw,17px);padding:3px 13px}
+#workshop .ink{position:absolute;top:11%;left:11%;width:80%;height:10%;min-height:0;background:transparent;border:none;padding:0;box-shadow:none}
+#workshop .layers .ink{top:55%;height:15%;left:8%;width:86%}
+.ink svg{width:100%;height:100%;overflow:visible}.ink path{stroke:#f25569;stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:var(--outline);fill:none;vector-effect:non-scaling-stroke}
+.ink span{position:absolute;right:-14%;top:94%;white-space:nowrap;rotate:6deg;background:#db3857;color:white;padding:5px 12px;border-radius:30px;font-size:clamp(12px,1vw,16px);box-shadow:0 5px 14px #91214145}
+#workshop .ink:hover span{background:#ac1737}
+.proof{min-width:0;width:min(100%,68svh);justify-self:center}
+#workshop .proof h2{font-size:min(4.4vw,5.5svh);margin:4px 0}#workshop .proof p{margin:4px 0 14px}
+.preview{position:relative;aspect-ratio:16/9;background:#122941;border-radius:9px;box-shadow:0 16px 32px #052c4e60;overflow:hidden}
+.preview:after{content:'✎';position:absolute;inset:0;background:repeating-linear-gradient(#fffdf2 0 29px,#c6dcec 29px 30px);color:#154260;display:grid;place-items:center;font:italic 92px Georgia;clip-path:polygon(0 0,125% 0,100% 100%,0 100%);transition:clip-path .65s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.desk:not([data-mode=sketch]) .preview:after{clip-path:polygon(0 0,0 0,-25% 100%,0 100%)}
+.preview>img,.sandbox{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sandbox{display:grid;place-content:center;justify-items:center;gap:22px;background:radial-gradient(ellipse at 25% 0,#108e93,#00333c);transition:clip-path .45s;clip-path:inset(0);container-type:inline-size}
+[data-mode=real] .sandbox{clip-path:inset(0 100% 0 0)}
+.countdown{width:92cqw;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#092937d9;border-radius:11px;padding:3cqw 4cqw;position:relative;overflow:hidden;font-size:3.3cqw}.countdown b{font:bold 5cqw var(--mono);color:#afffee}
+.countdown:after{content:'';position:absolute;left:0;bottom:0;background:#52ffe4;width:var(--left);height:4px}.countdown.ringing{box-shadow:0 0 28px #75f7dd;transform:scale(1.03)}
+.layers .sandbox{background:repeating-conic-gradient(#222a3c 0 25%,#293347 0 50%) 0 0/24px 24px}
+#workshop .widget{touch-action:none;user-select:none;position:absolute;translate:-50% -50%;width:47%;border-radius:14px;background:linear-gradient(115deg,#195890,#765ac1);color:white;padding:2cqw 1cqw;line-height:1.5;font-size:3.4cqw;cursor:grab;outline:1px dashed #9ef6ff;outline-offset:6px}
+#workshop .widget:active{cursor:grabbing}#workshop .widget:focus-visible{outline:3px solid white}.widget strong{display:block;font-size:2.7cqw;font-weight:400}.widget i{position:absolute;inset:-11px;pointer-events:none;background:radial-gradient(circle at center,#fff 0 3px,#0d759f 3px 5px,transparent 5px) 0 0 / 10px 10px no-repeat;background-position:left top}.widget i:after{content:'';position:absolute;right:0;bottom:0;width:9px;height:9px;background:white;border:1px solid #0d759f;border-radius:50%}
+.proofbar,.investigate>div{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}#workshop output{display:block;line-height:1.55;margin:12px 0;color:#d7fff6;min-height:3.1em}
+#workshop:has(.diagnosis){background:linear-gradient(140deg,#035cba,#082345 75%)}.diagnosis{grid-template-columns:52fr 48fr;gap:5%}.evidence{position:relative;min-width:0;background:#04152c;box-shadow:0 20px 55px #04183293;border:6px solid #16304e;border-radius:11px;transform:perspective(1200px) rotateY(7deg)}.evidence img{display:block;width:100%;aspect-ratio:1.62;object-fit:contain}.bugcode{position:absolute;inset:auto 0 0;padding:14px 6%;background:#005cc7e6;font:bold 5vw var(--mono)}.bugcode small{display:block;overflow-wrap:anywhere}.investigate{min-width:0}#workshop .investigate h2{font-size:clamp(28px,3.2vw,62px)}#workshop .investigate button{padding:8px 13px}.fixed .evidence{box-shadow:0 0 60px #52ffdc5c}.fixed h2{color:var(--mint)}
+#workshop:has(.fold){background:linear-gradient(163deg,#135b9a,#38acc5 64%,#f3c3a1)}.air{width:min(18svh,30vw);aspect-ratio:.65;position:relative;translate:calc(-65vw*var(--fly)) calc(-30vh*var(--fly));rotate:calc(-6deg + var(--fly)*15deg);margin-bottom:3svh}.air img,.air svg{position:absolute;inset:0;width:100%;height:100%}.air img{clip-path:polygon(0 0,100% calc(24%*var(--k)),100% calc(100% - var(--k)*60%),calc(var(--k)*45%) calc(100% - var(--k)*35%));opacity:calc(1 - var(--k));box-shadow:0 12px 46px #0c416055}.air svg{opacity:var(--k);scale:calc(1 + var(--k)*.5)}
+#sketches{text-align:center}#sketches>div:first-of-type{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:48px auto;max-width:860px}#sketches button img{width:100%;height:clamp(185px,36vw,390px);object-fit:cover;object-position:50% 0;display:block;transition:object-position 1s;box-shadow:0 15px 32px #17334725}#sketches button:hover img{object-position:50% 80%}#sketches button strong{display:block;font-size:clamp(14px,2.3vw,28px);margin-top:18px;overflow-wrap:anywhere}#sketches p{max-width:680px;text-align:left;margin:auto}#sketches .links{justify-content:center}
+@media(max-width:760px) and (orientation:portrait){
+ #workshop>div{inset:9% 5% max(20%,145px)}.desk,.diagnosis{display:flex;flex-direction:column;justify-content:center;gap:1.8svh}.notebook{width:min(85%,42svh);height:auto;aspect-ratio:2;flex-shrink:0;overflow:hidden;transform:rotate(-3deg)}.notebook img{height:auto;position:absolute;top:-17%}.layers .notebook img{top:-143%}.notebook i{display:none}#workshop .ink,#workshop .layers .ink{left:7%;top:16%;width:84%;height:44%}.ink span{right:0;top:82%}.proof{width:min(90vw,49svh)}#workshop .proof h2{font-size:clamp(21px,6.5vw,30px)}#workshop .proof p{font-size:14px;margin:2px 0 8px}#workshop small,#workshop output{font-size:12px}#workshop output{margin:6px 0 0;min-height:2.8em}#workshop .proofbar{margin-top:8px}#workshop button{font-size:13px;min-height:35px;padding:6px 12px}.sandbox{gap:12px}.cast>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}#workshop .cast button{padding:6px;font-size:14px}.cast img{width:min(29vw,15svh)}#workshop .cast h2{font-size:18px}#workshop .cast p{font-size:15px}.evidence{width:min(92%,35svh)}.investigate{width:100%;text-align:center}#workshop .investigate h2{font-size:22px}#workshop .investigate p{margin:0}.investigate>div{justify-content:center;gap:6px;margin-top:8px}#workshop .investigate button{padding:6px 9px}.bugcode{font-size:24px}#sketches>div:first-of-type{display:block}#sketches button{margin-bottom:18px}
+}
+@media(max-height:680px){#workshop .proof p{display:none}.proofbar{margin-top:6px}#workshop output{font-size:12px;margin:6px 0}#workshop button{min-height:32px;padding:5px 10px}}
+@media(max-height:560px) and (orientation:landscape){#workshop>div{inset:13% 8% 110px}.notebook{width:31svh}.proof{width:51svh}#workshop .proof h2{font-size:4svh}#workshop .proof small,#workshop .investigate p{display:none}#workshop button,#workshop .investigate button{font-size:11px;padding:4px 7px;min-height:26px}#workshop .investigate h2{font-size:20px}.cast>div{margin:8px}.air{width:12svh}#workshop .cast p{margin:0}#workshop .proofbar{gap:5px}}
+
+.transfer{position:fixed;z-index:4;pointer-events:none;display:grid;place-items:center;overflow:hidden;white-space:nowrap;font:600 clamp(10px,1.05vw,16px) 'Microsoft YaHei',sans-serif;background:#fffef2;color:#20485b;border:2px solid #ee5675;box-shadow:0 14px 42px #0b234c60}.transfer[hidden]{display:none}
+@media(max-width:760px) and (orientation:portrait){.notebook{max-width:36svh}#workshop .layers .ink{top:18%}#workshop .proofbar{margin-top:6px}.transfer{font-size:10px}}
+
+/* The empty classroom introduces the cast. One continuous push into the tree spans the final cuts. */
+#workshop:has(.cast),#screen.dawn #workshop:has(.fold){background:none}
+#workshop:has(.cast)::before,#screen.dawn::before{
+  inset:0;mask-image:none;rotate:0deg;filter:none;scale:calc(1 + .075 * var(--drift,0));
+  background:linear-gradient(#241b4c65,#27183c55 40%,#141835d6 90%),url('assets/bg_light_sound.jpg') center/cover;
+}
+#screen.dawn::before{background:linear-gradient(#10315b4a,#142f5696 52%,#16386863),url('assets/wishtree.jpg') center 45%/cover}
+#screen.dawn::after{background:linear-gradient(transparent 72%,#163c6a70)}
+#screen.dawn #workshop:has(.fold)::before{content:none}
+#screen.dawn :is(.fold,#cut),#workshop .cast{text-shadow:0 2px 12px #14244399}
+#workshop .cast button{text-shadow:none}
+#workshop .cast small{color:#fff}
