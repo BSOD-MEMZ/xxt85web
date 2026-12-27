@@ -1,12 +1,174 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-27T13:41:55.878946Z",
+  "publishedAt": "2026-12-27T16:10:20.227050Z",
   "server": {
     "version": "0.2.1",
     "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip",
     "sha256": "fca9cf05174cf70c562d92dcf22134ef5763d66ebbc81a4d1bf5d66a072663c2",
-    "size": 5310149
+    "size": 5310149,
+    "parts": [
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part1",
+        "sha256": "70fb4fddecf39baa594b4b15e5a00034f7ebca58ea5dcf8dbe2f2e0b5c59bdad",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part2",
+        "sha256": "45898f31e41bbde3b8c081d5935175cdac9530999f091bd040f388c24ebc3a61",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part3",
+        "sha256": "f15ed0c1ae38626906829acb646324b58ba4da1302dacba55916ac1447b73dec",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part4",
+        "sha256": "5c7aae123ac55a1e3e8b45e60a3e720761fb2a2f320387c108106e4ae91bb3f6",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part5",
+        "sha256": "e1cdde05f9f95c4e5abd9d77485a461ec134af6c222ab55c54c66c52f8c6e153",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part6",
+        "sha256": "fb0e9a32b05576a28c85b5ff56b93cb8a27327cf89bd3dfbf66c8b6d7a0b520b",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part7",
+        "sha256": "9b36d13347fbdb028dc7815a1dfe412234d61e4e38eda3d0665954d1d4877f65",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part8",
+        "sha256": "fb27f9c25a9137266b4ac23ae8f06ce129ddb7c5630df59ddbd50550e353c16a",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part9",
+        "sha256": "d3f6157ee9596fc9cf46764fe0639063c8151711aa7cc7d88f1ad64df9964e47",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part10",
+        "sha256": "01e6edcdfb6383e02bea95ff7f7b9ff2727fcb215b5962335b2030e383edbfe2",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part11",
+        "sha256": "a2ff5b38a7846fb4ea3edd429274980e5fa9d8bc66c6431dd5e7ed4de9ebd738",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part12",
+        "sha256": "84524020bea5ee582bedb4b451c8fd4557016c2dcffe204bfd0187f9659a8df5",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part13",
+        "sha256": "bcb68a7f5cfda9b585677a510a052b99c712089af40e0bbd77acc264a27c1b92",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part14",
+        "sha256": "a04a205bfad1700d6e20bc8b5993a64d9ee7eaf38e263568472191a4caf18475",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part15",
+        "sha256": "aed76f32903bbb5dfea48c3996e808e4d85c38403a19155404822105dc988a3e",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part16",
+        "sha256": "d19c47773a414922a1c7c16ccd4ba994f7eee16c05fc1b7730934ea38c1727c1",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part17",
+        "sha256": "8e1393b1ed30d5482bbc65d6e152047071b61c62c9d0d43527f2dd7d355caa58",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part18",
+        "sha256": "fe2f75f88db73b959a01087768a999ea65cecdd8561e35f95bf18f7cc4707ac1",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part19",
+        "sha256": "1ba46f967cbc9c647f9f5c9e4ea115c06e4d16aeced864736a3dc6932f1777ac",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part20",
+        "sha256": "0f948e6393f998559dcbb2e165fe67cf7bb00b4fa0a4473dee6d20f1f000b2ff",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part21",
+        "sha256": "918f11d4c941296d6cfa81bae238f573cdb0b7e59123c3d799bd658040652544",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part22",
+        "sha256": "12bfdce224340daaef1d417e40bc5ef27cd3054a78d27e0e483af259240eee09",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part23",
+        "sha256": "718ef9142a926bfbcbc7442554b341da26ff44e4fa44deab65032520abd01882",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part24",
+        "sha256": "4190148a3312d4191d5f7e1e68050b34439b7810d7ca8ade7d0463e3d799325d",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part25",
+        "sha256": "c40ac68847c57341a39ed16107bf1bb60226f08f07958ca041a2285fad35f3db",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part26",
+        "sha256": "d865d163708797451416cc4f504848b9cdf783ef9a93f4492d8841a17d1770a8",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part27",
+        "sha256": "199185558868a53d3c6fa3974e4a4549a9663a73fed0cd93bc1084f392d315c4",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part28",
+        "sha256": "77432eeb9d4ae0213943b656d42288ecdb8bb021968aef8c6a0e6576b4cb578d",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part29",
+        "sha256": "88e8ddf61f0ae9ff407edccf3c14ac252d293c4a376b3baa8ebbb74374093894",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part30",
+        "sha256": "bc35de8343f0ac10b1891229f32dbe9d7649045a2dc39be5e765da5f5142f9da",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part31",
+        "sha256": "97bf2e1ebdb1bb7768eaefe9f5295d37f0b5735b296602a2d178d4e4606618c2",
+        "size": 165943
+      },
+      {
+        "url": "https://xxtsoft.top/support/iLock/server-0.2.1.zip.part32",
+        "sha256": "e15b3f2713c64831ffeb0ca3fff4d57cb6e3af575c92112e782244e2188efd01",
+        "size": 165916
+      }
+    ]
   },
   "client": {
     "version": "0.2.1",
@@ -25,5 +187,5 @@
       }
     ]
   },
-  "signature": "4jQL7cewfd/PyZaCQNawIS2Yz1pODGWbbUyACKUyEiKA7irw3d/0oDv9GEgwFheTIy2Qv0Z1+DTsuwmh45tGDA=="
+  "signature": "HSwovcerFpOZ9u0K0E+FT34njQVMww/A6kJrscpYTG1f3Dm4OvDwhV3mSfBYib7FAQIOoPhM59F5l7IABTU1AA=="
 }
