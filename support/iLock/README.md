@@ -20,11 +20,9 @@ git add support/iLock; git commit -m "iLock 0.x.x OTA"; git push
   清单的 `parts` 字段固定每个分卷的 SHA-256，服务端逐段校验后拼回完整 ZIP；
 - 清理本目录里上一版的清单与包。
 
-服务端在「系统设置 → 更新」里只需要：
+服务端配置默认预填了更新清单地址 `https://xxtsoft.top/support/iLock/manifest.json`、
+更新通道 `stable` 和发布公钥 `DYAdfeKFbZ6UtRoHPdMejZM2oyOLxVATELQE7BhUUG0=`（与私钥配对）。
 
-- 更新清单地址：`https://xxtsoft.top/support/iLock/manifest.json`（新安装已预填）
-- 更新通道：`stable`
-- 发布公钥：`DYAdfeKFbZ6UtRoHPdMejZM2oyOLxVATELQE7BhUUG0=`（已预填，与私钥配对）
-
-「自动检查更新」默认关闭，打开后才会定时检查/下载/应用。详细机制见 iLock 仓库的
-`docs/ota.md` 与 README 的「OTA 更新」一节。
+OTA 静默且默认启用：管理面板没有更新入口，服务端会定时检查清单、下载并校验更新包；
+自动应用由启动器做健康检查并在失败时回滚，学生端在未锁定且没有设置/消息窗口时静默切换版本。
+详细机制见 iLock 仓库的 `docs/ota.md` 与 README 的「OTA 更新」一节。

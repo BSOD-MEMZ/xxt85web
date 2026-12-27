@@ -2,6 +2,7 @@
   const cine=$('#cine'), panels=$('#panels'), snip=$('#snip'), screen=$('#screen');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=n=>Math.max(0,Math.min(1,n));
+  const themeStart=195.461;
   let manual=false;
   function split(range,value){
     range.value=value;
@@ -22,13 +23,13 @@
   // Scrubbing and pausing sample the same animation, independent of the browser frame rate.
   window.directCut=(t,start,p,pen)=>{
     const w=pen.canvas.width,h=pen.canvas.height,u=t-start;
-    cine.hidden=start!==197.224;
+    cine.hidden=start!==themeStart;
     if(cine.hidden)manual=false;
     panels.hidden=start!==215.003;
     screen.classList.toggle('showcase',!cine.hidden);
     screen.classList.toggle('montage',!panels.hidden);
     if(!cine.hidden && !manual){
-      const reveal=clamp((u-1.4)/6.6);
+      const reveal=clamp((u-.8)/4.0);
       split(glass,reduce.matches?50:100*(1-reveal*reveal*(3-2*reveal)));
     }
     snip.hidden=!(t>=171 && t<175.8);

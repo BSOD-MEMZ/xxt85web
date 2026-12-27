@@ -1,0 +1,46 @@
+/* 正片里的 2026 GitHub 热力图。控制条还在下面，所以给它留出底部高度。 */
+#film-data{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;padding:clamp(68px,8vh,92px) 5vw calc(var(--film-bar-h, 98px) + 14px);color:#eafcff;background:radial-gradient(#a6ebf11a 1px,transparent 1.2px) 0 0/18px 18px,radial-gradient(ellipse at 50% 18%,#0e475fe0,transparent 55%),linear-gradient(180deg,#071c2ef2,#031423fa 70%,#020e19fc);scrollbar-width:thin;scrollbar-color:#3e8191 transparent}
+#film-data[hidden]{display:none}
+#screen.data-cut .take,#screen.data-cut #motion,#screen.data-cut #cut,#screen.data-cut #workshop,#screen.data-cut #cine,#screen.data-cut #panels,#screen.data-cut #snip{display:none!important}
+
+#film-data .film-data-inner{flex:none;width:min(1200px,100%);margin-block:auto}
+#film-data .film-data-head small{display:block;color:var(--mint);font:600 12px/1.5 var(--mono);letter-spacing:.16em}
+#film-data .film-data-head small:before{content:'◆';margin-right:10px;font-size:10px;letter-spacing:0}
+#film-data .film-data-head h2{margin:10px 0 0;color:#fff;font:500 clamp(28px,3.1vw,42px)/1.35 var(--serif);letter-spacing:.04em;text-wrap:balance}
+#film-data .film-data-title-break{display:none}
+
+#film-data .film-data-map{margin-top:clamp(18px,2.4vw,30px)}
+#film-data .film-data-map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:6px}
+#film-data .film-data-map-kicker{display:block;color:#8fe8e0;font:600 10px/1.5 var(--mono);letter-spacing:.13em}
+#film-data .film-data-total{display:flex;align-items:baseline;gap:10px;margin:0;color:#fff;font:500 clamp(48px,5.2vw,76px)/1 var(--serif);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#film-data .film-data-total span{color:#a5dce5;font:400 14px/1.5 'Microsoft YaHei',sans-serif;letter-spacing:0}
+#film-data .film-data-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#3f7a8d transparent;padding:2px 2px 5px}
+#film-data .film-data-canvas{min-width:680px}
+#film-data .film-data-canvas svg{display:block;width:100%;height:auto}
+#film-data .film-data-canvas rect{opacity:0;transition:opacity .18s ease}
+#film-data .film-data-canvas rect.is-on{opacity:1}
+#film-data .film-data-map-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#9ac6d3;font-size:11px;line-height:1.7}
+#film-data .film-data-meta{margin:0}
+#film-data .film-data-legend{display:flex;align-items:center;gap:4px;color:#86b6c5;font-size:10px}
+#film-data .film-data-legend i{display:block;width:9px;height:9px;border-radius:2px;background:#1c455b}
+#film-data .film-data-legend i[data-level="1"]{background:#2f7389}
+#film-data .film-data-legend i[data-level="2"]{background:#4eb6bf}
+#film-data .film-data-legend i[data-level="3"]{background:#8ee8e2}
+#film-data .film-data-legend i[data-level="4"]{background:#e5fffb}
+#film-data .film-data-note{margin:10px 0 0;color:#7fa9b8;font:11px/1.7 'Microsoft YaHei',sans-serif}
+
+@media(max-width:900px){
+ #film-data .film-data-map-head{align-items:flex-start;flex-direction:column;gap:4px}
+ #film-data .film-data-total{align-self:flex-end;margin-top:-2px}
+}
+@media(max-width:620px){
+ #film-data{padding-inline:5vw}
+ #film-data .film-data-head h2{font-size:clamp(26px,7.6vw,34px)}
+ #film-data .film-data-title-break{display:inline}
+ #film-data .film-data-total{font-size:clamp(46px,13vw,64px)}
+ #film-data .film-data-legend{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #film-data:not([hidden]){animation:filmDataVeil .42s ease backwards}
+ @keyframes filmDataVeil{from{opacity:0}}
+}

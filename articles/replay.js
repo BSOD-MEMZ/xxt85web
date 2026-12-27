@@ -1,8 +1,12 @@
 (() => {
   const song = $('#song'), bar = $('#soundtrack'), screen = $('#screen'), cut = $('#cut');
   const seek = $('#scrub'), play = $('.play'), enable = $('#lyrics');
+  const songAsset = song.getAttribute('src');
+  let audioObjectUrl = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const title = 'はじまりの未来', artist = '初音ミク / 40mP / sasakure.UK';
+  // 正片里的 2026 开发数据占 201.224–209.448；为保持 4:16，两段静态停留在前面收短了。
+  const dataSceneStart = 201.224;
   const scenes = [
     [0,'xxtsoft 2026','下课以后','写给一起等过下课铃的人。'],
     [3.736,'序幕 / 下课铃','有些故事，','是从一句「快来看看」开始的。'],
@@ -27,7 +31,7 @@
     [103.285,'约七月 → 08.13','ClassIslandInjector','从手绘网格到图层编辑器'],
     [114.245,'ClassIslandInjector','拖到想要的位置。','编辑器实录'],
     [117.142,'ClassIslandInjector','让提醒动起来。','效果实录'],
-    [120.667,'07.19 / 故障重演','0x3B','启动 VMware 时蓝屏'],
+    [120.667,'01.23 / QQListener','一层层往下，','找到那条通知。'],
     [132.924,'08.31 / 校门口','雨停了。','晚自习前，得先找到装鼓的箱子。','taiko5.jpg'],
     [136.422,'08.31 / 校门口','拿到了！',''],
     [142.222,'08.31 / 路上','跑！',''],
@@ -40,7 +44,8 @@
     [184.150,'09.25 / CppSekai','讲台前的机厅。','这次，直接在班里的希沃上打。','playonseewo.jpg'],
     [190.611,'CppSekai','课间，来一局？',''],
     [193.461,'课间十分钟','手指落下去的那一刻，','平时翻课件的大屏，真的变成了机台。','playonseewo.jpg'],
-    [197.224,'十月初 / xxtsoft.top','首页换装','Aero 与手账'],
+    [195.461,'十月初 / xxtsoft.top','首页换装','Aero 与手账'],
+    [dataSceneStart,'2026 / 开发数据','屏幕亮着的那些晚上，也值得记一笔。',''],
     [209.448,'12.26 / 放学以后','再看一眼机房。','刚才还挤在这里的人，都回去上课了。'],
     [215.003,'八月 / 回放','快一点，再快一点。',''],
     [218.923,'致一起折腾的各位','还好按下了录像。','不然谁会信，我们真的用卷子剪了彩。'],
@@ -66,7 +71,7 @@
   async function loadLyrics() {
     if (location.protocol !== 'file:') {
       try {
-        const response = await fetch(song.src.replace(/\.mp3$/,'.lrc'));
+        const response = await fetch(songAsset.replace(/\.mp3$/,'.lrc'));
         if (response.ok) parse(await response.text());
         if (rows.length) return;
       } catch { /* Use the bundled offline copy. */ }
@@ -117,6 +122,8 @@
     [218.923, 225.213, 2, 9.92]         // Reprise: faces after the cut
   ];
   const stills=new Map();
+  const clipCache=new Map();
+  const clipOrder=[...new Set(edits.map(edit=>edit[2]))];
   const special=[
     [3.736,'assets/bg_light_sound.jpg',...['Cookie','AbCd','kingstar','xxt8582753'].map(name=>'../support/intro/avatars/'+name+'.jpg')],
     [40.386,'assets/thatisthebestcomputer.jpg'],
@@ -124,10 +131,20 @@
     [228.251,'assets/wishtree.jpg'],
     [89.412,'../support/drafts/assets/entertainingisland.jpg','assets/EntertainingIsland.jpg'],
     [103.285,'../support/drafts/assets/classislandinjector.jpg','assets/Photoshop.png'],
-    [120.667,...['4','','2','3'].map(n=>'assets/windbg'+n+'.jpg')],
-    [197.224,'assets/review26/aero.webp','assets/review26/paper.webp']
+    [195.461,'assets/review26/aero.webp','assets/review26/paper.webp']
   ];
   const shots=[...special,...scenes.filter(s=>s[4]).map(s=>[s[0],'assets/'+s[4]])].sort((a,b)=>a[0]-b[0]);
+  // Everything the film can draw, including the interactive sets and reel thumbnails.
+  const filmImages=[...new Set([
+    ...shots.flatMap(([, ...urls])=>urls),
+    'assets/review26/room.webp',
+    'assets/review26/keys.webp',
+    'assets/review26/box.webp',
+    'assets/review26/run.webp',
+    'assets/review26/drum.webp',
+    'assets/review26/clap.webp',
+    '../media/cover/imf9.jpg'
+  ])];
   function picturesAt(t,span){
     return shots.filter(([time])=>time>=t-1 && time<=t+span).flatMap(([, ...urls])=>urls);
   }
@@ -152,7 +169,7 @@
       v.currentTime=offset+(!reduce.matches && elapsed>0 && song.currentTime<edit[1]?elapsed:0);
     };
     v.oncanplay=v.onseeked=()=>{if(song.paused && !screen.hidden)render()};
-    v.src='assets/'+id+'.mp4';
+    v.src=clipCache.get(id)||('assets/'+id+'.mp4');
     v.load();
   }
   function film(t){
@@ -267,6 +284,7 @@
     const next = scenes.findLast(s=>s[0]<=t);
     if(!next)return;
     if(next===scene){draw(t);return}
+    setFilmData(next[0]===dataSceneStart);
     scene = next;
     const [start,date,heading,note,file] = next;
     const img = cut.querySelector('img');
@@ -297,6 +315,7 @@
   const clock = t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   const out='cubic-bezier(.19,.78,.26,1)';
   let projecting=false, clearStage, clearBar;
+  const filmData=$('#film-data');
   function motion(el,frames,duration,delay=0){
     if(reduce.matches)return;
     el.animate(frames,{duration,delay,easing:out,fill:'backwards'});
@@ -313,6 +332,7 @@
     if(bar.hidden) return;
     const t=song.currentTime, duration=song.duration||0;
     if (projecting) showScene(t);
+    if(projecting && filmData && !filmData.hidden && window.REVIEW_FILM_DATA)window.REVIEW_FILM_DATA.update(t-dataSceneStart);
     seek.disabled=!duration;
     seek.max=duration||1;
     seek.value=t;
@@ -367,6 +387,7 @@
     document.body.classList.toggle('showing',on);
     $('#movie').textContent=on?'阅读':'放映';
     if(on){
+      setFilmData(false);
       screen.hidden=false;screen.classList.remove('leaving','finale');
       scene=null;$('#exit').focus({preventScroll:true});
     }else{
@@ -375,10 +396,24 @@
       screen.classList.add('leaving');
       if(!finished)$('#movie').focus({preventScroll:true});
       clearStage=setTimeout(()=>{
-        screen.hidden=true;film(0);window.workshop.close();window.cinema.close();
+        screen.hidden=true;film(0);window.workshop.close();window.cinema.close();setFilmData(false);
       },reduce.matches?0:finished?930:450);
     }
     render();
+  }
+  function setFilmData(on){
+    if(!filmData)return;
+    const opening=on && filmData.hidden;
+    filmData.hidden=!on;
+    screen.classList.toggle('data-cut',on);
+    if(on){
+      if(opening)filmData.scrollTop=0;
+      syncFilmDataHeight();
+      if(window.REVIEW_FILM_DATA)window.REVIEW_FILM_DATA.reset();
+    }
+  }
+  function syncFilmDataHeight(){
+    if(filmData)filmData.style.setProperty('--film-bar-h',Math.ceil(bar.getBoundingClientRect().height)+'px');
   }
   function finishFilm(){
     state();
@@ -402,7 +437,7 @@
       state();
     }
   }
-  // Only a request to watch opens the media pipeline. The meter counts ready assets, not bytes.
+  // A request to watch opens the whole media pipeline once. Nothing is fetched during the cut.
   const lobby=$('#boarding'), message=lobby.querySelector('[role=status]'), count=lobby.querySelector('output');
   const action=$('#start-flight');
   let boarding;
@@ -421,6 +456,70 @@
       signal.addEventListener('abort',check);
       check();
     });
+  }
+  function preloadClipElement(id,signal){
+    return new Promise(resolve=>{
+      if(signal.aborted)return resolve(false);
+      const v=document.createElement('video');
+      v.preload='auto';v.muted=true;v.playsInline=true;v.src='assets/'+id+'.mp4';
+      let settled=false;
+      function finish(ok){
+        if(settled)return;
+        settled=true;
+        signal.removeEventListener('abort',abort);
+        v.removeAttribute('src');v.load();
+        resolve(ok);
+      }
+      function abort(){finish(false)}
+      v.addEventListener('canplaythrough',()=>finish(true),{once:true});
+      v.addEventListener('error',()=>finish(false),{once:true});
+      signal.addEventListener('abort',abort,{once:true});
+      v.load();
+    });
+  }
+  async function preloadClip(id,signal){
+    if(clipCache.has(id))return true;
+    if(location.protocol==='file:')return preloadClipElement(id,signal);
+    try{
+      const response=await fetch('assets/'+id+'.mp4',{signal});
+      if(!response.ok)return false;
+      const blob=await response.blob();
+      if(signal.aborted)return false;
+      clipCache.set(id,URL.createObjectURL(blob));
+      return true;
+    }catch(err){return false}
+  }
+  async function prepareSong(signal){
+    if(location.protocol==='file:'){
+      song.preload='auto';
+      if(song.error || song.readyState===0)song.load();
+      return waitForMedia(song,signal);
+    }
+    if(!audioObjectUrl){
+      try{
+        const response=await fetch(songAsset,{signal});
+        if(!response.ok)return false;
+        const blob=await response.blob();
+        if(signal.aborted)return false;
+        audioObjectUrl=URL.createObjectURL(blob);
+      }catch(err){return false}
+    }
+    if(song.src!==audioObjectUrl || song.error){
+      song.src=audioObjectUrl;
+      song.preload='auto';
+      song.load();
+    }else if(song.readyState===0){
+      song.preload='auto';
+      song.load();
+    }
+    return waitForMedia(song,signal);
+  }
+  function preloadFilmImages(){
+    return Promise.all(filmImages.map(url=>warm(url))).then(results=>results.every(Boolean));
+  }
+  if(filmData){
+    if('ResizeObserver' in window)new ResizeObserver(syncFilmDataHeight).observe(bar);
+    window.addEventListener('resize',syncFilmDataHeight);
   }
   function dismiss(){
     if(!boarding)return;
@@ -445,45 +544,31 @@
     const controller=boarding=new AbortController(),signal=controller.signal;
     const begin=performance.now();
     action.hidden=true;lobby.style.setProperty('--ready','0%');
-    message.textContent='正在准备放映…';lobby.showModal();
-    if(song.error || song.readyState===0){song.preload='auto';song.load()}
-    song.currentTime=t;
-    const jobs=[['背景音乐',waitForMedia(song,signal)],['同步歌词',(loading??=loadLyrics()).then(()=>rows.length>0)]];
-    const first=edits.findIndex(([from,to])=>to>t && from<t+12);
-    if(first>=0){
-      const v=decks[first%2];
-      if(v.error)v.edit=null;
-      prepare(v,edits[first]);
-      jobs.push(['开场视频',waitForMedia(v,signal)]);
-    }
-    for(const url of picturesAt(t,20))jobs.push(['照片和手稿',warm(url)]);
+    message.textContent='正在一次加载全部画面…';lobby.showModal();
+    const jobs=[['背景音乐',prepareSong(signal)],['同步歌词',(loading??=loadLyrics()).then(()=>rows.length>0)]];
+    clipOrder.forEach((id,i)=>jobs.push(['电影片段 '+(i+1)+'/'+clipOrder.length,preloadClip(id,signal)]));
+    jobs.push(['照片和手稿',preloadFilmImages()]);
     const pending=new Set(jobs),failed=[];
     function progress(){
       if(signal.aborted)return;
       const n=jobs.length-pending.size-failed.length;
       count.textContent=n+' / '+jobs.length;
       lobby.style.setProperty('--ready',100*n/jobs.length+'%');
-      message.textContent=pending.size?'正在准备'+pending.values().next().value[0]+'…':'准备好了';
+      message.textContent=pending.size?'正在加载全部画面 · '+pending.values().next().value[0]+'…':'全部画面已就绪';
     }
     function offer(text,label,fn){
       message.textContent=text;action.textContent=label;action.hidden=false;action.onclick=fn;
     }
-    function launch(){if(signal.aborted)return;dismiss();showBar();project(true);start()}
+    function launch(){if(signal.aborted)return;dismiss();song.currentTime=t;showBar();project(true);start()}
     function retry(){dismiss();loading=undefined;stills.clear();board(origin,t)}
-    const timeout=setTimeout(()=>{
-      if(song.readyState>=3)offer('有些画面还在路上。','先看影片',launch);
-      else offer('音乐加载较慢，可以重试。','重新加载',retry);
-    },9000);
-    signal.addEventListener('abort',()=>clearTimeout(timeout),{once:true});
     progress();
     await Promise.all(jobs.map(async job=>{
       if(!await job[1])failed.push(job[0]);
       pending.delete(job);progress();
     }));
-    clearTimeout(timeout);
     if(signal.aborted)return;
     if(song.error || failed.includes('背景音乐'))return offer('音乐未能载入。','重新加载',retry);
-    if(failed.length)return offer([...new Set(failed)].join('、')+'未就绪。','继续放映',launch);
+    if(failed.length)return offer([...new Set(failed)].join('、')+'未就绪。','仍要放映',launch);
     // Allow the first paint to settle on cache hits without fabricating loading steps.
     if(!reduce.matches)await new Promise(resolve=>setTimeout(resolve,Math.max(0,720-(performance.now()-begin))));
     launch();

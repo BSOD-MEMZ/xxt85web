@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="m4e-favicon-clip">
+      <rect x="14" y="14" width="36" height="36" rx="10" />
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#111419" />
+  <rect
+    x="14"
+    y="14"
+    width="36"
+    height="36"
+    rx="10"
+    fill="none"
+    stroke="#F4F1E8"
+    stroke-width="3"
+  />
+  <rect x="14" y="31" width="36" height="19" fill="#D4C3FD" clip-path="url(#m4e-favicon-clip)" />
+  <line x1="32" y1="20" x2="32" y2="37" stroke="#655789" stroke-width="4" stroke-linecap="round" />
+</svg>

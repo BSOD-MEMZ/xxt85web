@@ -132,29 +132,119 @@
       else if(desk.dataset.mode==='demo')remind(u);
     };
   }
-  function debug(){
-    host.innerHTML=`<div class="diagnosis"><div class="evidence"><img src="assets/windbg4.jpg" alt="启动 VMware 蓝屏记录"><div class="bugcode">0x3B<small>SYSTEM_SERVICE_EXCEPTION</small></div></div>
-      <div class="investigate"><small>07.19　／　故障重演</small><h2>一开虚拟机，<br>就蓝屏。</h2><p>先查哪一项？</p><div><button>VT-x</button><button>Hyper-V</button><button>VMware 版本</button></div><output aria-live="polite"></output><button class="boot">升级到 16.2.2，再启动一次</button></div></div>`;
-    const clue=all('.investigate div button'),shot=find('.evidence img'),feedback=find('output'),boot=find('.boot');
-    const facts=['BIOS 里已经打开了 VT-x。','Hyper-V 已经关闭。再看看安装包？','重装系统后换成了 16.0.0。先前用的却是 16.2.1。'];
-    let current=-1,selected=-1,at=0;
-    function inspect(n){
-      if(n===current)return;current=n;
-      const solved=n===3;
-      find('.diagnosis').classList.toggle('fixed',solved);
-      find('.bugcode').hidden=n!==-1;
-      shot.src='assets/'+(solved?'windbg3.jpg':n===-1?'windbg4.jpg':n===2?'windbg2.jpg':'windbg.jpg');
-      shot.alt=solved?'升级后成功启动':n===-1?'蓝屏现场':'WinDbg 排查记录';
-      find('.investigate h2').textContent=solved?'没蓝屏！':'一开虚拟机，就蓝屏。';
-      find('.investigate p').textContent=solved?'这次，虚拟机正常启动了。':'先查哪一项？';
-      clue.forEach((b,i)=>b.ariaPressed=String(i===n));
-      feedback.textContent=solved?'换一个版本验证猜想，先别给硬件判死刑。':facts[n]||'WinDbg 没有直接指出是哪一个驱动。';
-      boot.textContent=solved?'重新排查 ↺':'升级到 16.2.2，再启动一次';
+  function walkTree(){
+    const nodes=[
+      ['DesktopControl','桌面','#32769',0,false],
+      ['PaneControl','任务栏','#32769',1,false],
+      ['WindowControl','设置','ApplicationFrameWindow',2,false],
+      ['ButtonControl','系统','Button',3,false],
+      ['PaneControl','学习','#32769',1,false],
+      ['WindowControl','新通知','Windows.UI.Core.CoreWindow',2,false],
+      ['WindowControl','截图工具','Windows.UI.Core.CoreWindow',3,true],
+      ['ImageControl','截取的画面','Image',4,false],
+      ['TextControl','已保存到剪贴板','TextBlock',4,false],
+      ['TextControl','标记并共享截图','TextBlock',4,false],
+      ['ButtonControl','移到操作中心','Button',4,false],
+      ['TextControl','图标','TextBlock',5,false],
+      ['ButtonControl','通知设置','Button',4,false]
+    ].map(([type,name,cls,depth,toast])=>({type,name,cls,depth,toast}));
+    const code=[
+      `<span class="walk-line" data-code="def"><span class="c-kw">def</span> <span class="c-fn">walk</span>(ctrl, depth=<span class="c-num">0</span>, max_depth=<span class="walk-max">5</span>):</span>`,
+      `<span class="walk-line">    <span class="c-kw">if</span> depth &gt; max_depth:</span>`,
+      `<span class="walk-line">        <span class="c-kw">return</span></span>`,
+      `<span class="walk-line">    indent = <span class="c-str">"  "</span> * depth</span>`,
+      `<span class="walk-line">    <span class="c-fn">print</span>(</span>`,
+      `<span class="walk-line" data-code="print">        f<span class="c-str">"{indent}- {ctrl.ControlTypeName} | Name='{ctrl.Name}' | Class='{ctrl.ClassName}'"</span></span>`,
+      `<span class="walk-line">    )</span>`,
+      `<span class="walk-line">    <span class="c-kw">for</span> c <span class="c-kw">in</span> ctrl.GetChildren():</span>`,
+      `<span class="walk-line" data-code="call">        <span class="c-fn">walk</span>(c, depth + <span class="c-num">1</span>, max_depth)</span>`
+    ].join('');
+    host.innerHTML=`<div class="walk">
+      <div class="walk-code-panel">
+        <small>01.23　／　QQListener</small>
+        <h2>一层层往下，<br>找到那条通知。</h2>
+        <pre class="walk-code" aria-label="QQListener 的 walk 函数"><code>${code}</code></pre>
+        <p class="walk-src">摘自 QQListener：用 UIAutomation 递归遍历窗口树。</p>
+      </div>
+      <div class="walk-panel">
+        <div class="walk-panel-head"><small>WINDOW TREE / WALK OUTPUT</small><span class="walk-count">0 / 0</span></div>
+        <label class="walk-depth">max_depth <input type="range" min="2" max="5" step="1" value="5"><output>5</output></label>
+        <ol class="walk-tree" aria-label="窗口树"></ol>
+        <div class="walk-controls">
+          <button type="button" class="walk-auto" aria-pressed="true" title="跟随影片自动遍历">自动</button>
+          <button type="button" class="walk-step">单步</button>
+          <span class="walk-hint">也可以直接点窗口</span>
+        </div>
+        <output class="walk-status" aria-live="polite"></output>
+      </div>
+    </div>`;
+    const tree=find('.walk-tree'),count=find('.walk-count'),statusNode=find('.walk-status'),autoButton=find('.walk-auto'),stepButton=find('.walk-step'),depthInput=find('.walk-depth input'),depthOut=find('.walk-depth output'),maxValue=find('.walk-max'),printLine=find('[data-code="print"]'),callLine=find('[data-code="call"]'),defLine=find('[data-code="def"]');
+    let maxDepth=5,auto=true,step=-1,visible=[],rows=[],lastStatus='';
+    const getVisible=()=>nodes.filter(node=>node.depth<=maxDepth);
+    const syncAuto=()=>autoButton.setAttribute('aria-pressed',String(auto));
+    function paint(next){
+      step=Math.max(-1,Math.min(visible.length-1,next));
+      rows.forEach((row,index)=>{
+        row.classList.toggle('is-visited',index<=step);
+        row.classList.toggle('is-current',index===step);
+        if(index===step)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');
+      });
+      [defLine,printLine,callLine].forEach(line=>line&&line.classList.remove('is-active'));
+      if(defLine&&printLine){
+        if(step<0)defLine.classList.add('is-active');
+        else printLine.classList.add('is-active');
+      }
+      const current=visible[step];
+      const previous=step>0?visible[step-1]:null;
+      if(callLine)callLine.classList.toggle('is-recursing',!!(current&&previous&&current.depth>previous.depth));
+      if(count)count.textContent=(step+1)+' / '+visible.length;
+      const found=visible.some((node,index)=>index<=step&&node.toast);
+      let message;
+      if(step<0)message='按「单步」或直接点窗口节点，看看 walk() 怎么往下走。';
+      else if(found)message='找到 Toast 宿主：Windows.UI.Core.CoreWindow。';
+      else if(step===visible.length-1)message='递归在 max_depth 折返了。Toast 藏在更深的窗口里。';
+      else if(current.cls==='Windows.UI.Core.CoreWindow')message='Windows.UI.Core.CoreWindow · 通知窗口';
+      else message='walk() 正在一层层往下。';
+      if(statusNode&&message!==lastStatus){statusNode.textContent=message;lastStatus=message}
     }
-    clue.forEach((b,i)=>b.onclick=()=>{selected=i;at=last;inspect(i);mark('排障')});
-    boot.onclick=()=>{selected=current===3?0:3;at=last;inspect(selected);mark('排障')};
-    current=-2;
-    return u=>inspect(selected>=0 && (selected===3||last-at<2.75)?selected:u<1.5?-1:u<3.3?0:u<5?1:u<8?2:3);
+    function buildTree(){
+      visible=getVisible();
+      tree.replaceChildren(...visible.map((node,index)=>{
+        const li=document.createElement('li');
+        li.style.setProperty('--depth',node.depth);
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='walk-node'+(node.toast?' is-toast':'');
+        button.dataset.step=index;
+        button.title=`${node.type} | Name='${node.name}' | Class='${node.cls}'`;
+        button.innerHTML=`<span class="wn-type">${node.type}</span> | Name='<span class="wn-name">${node.name}</span>' | Class='<span class="wn-class">${node.cls}</span>'`;
+        button.onclick=()=>{auto=false;syncAuto();paint(index)};
+        li.append(button);
+        return li;
+      }));
+      rows=all('.walk-node');
+      step=Math.min(step,visible.length-1);
+      paint(step);
+    }
+    function setDepth(value){
+      maxDepth=Number(value);
+      depthOut.value=String(maxDepth);
+      depthInput.setAttribute('aria-valuetext','max_depth '+maxDepth);
+      if(maxValue)maxValue.textContent=String(maxDepth);
+      auto=false;syncAuto();
+      buildTree();
+    }
+    autoButton.onclick=()=>{auto=!auto;syncAuto()};
+    stepButton.onclick=()=>{auto=false;syncAuto();paint(step+1)};
+    depthInput.oninput=()=>setDepth(depthInput.value);
+    depthInput.setAttribute('aria-valuetext','max_depth 5');
+    buildTree();
+    paint(-1);
+    return u=>{
+      if(!auto)return;
+      const next=u<.55?-1:Math.min(visible.length-1,Math.floor((u-.55)/.55));
+      if(next!==step)paint(next);
+    };
   }
   function ending(){
     const paper=unlocks.has('ClassIslandInjector')?'classislandinjector':'entertainingisland';
@@ -171,7 +261,7 @@
     };
   }
   function close(){stage.classList.remove('in-studio');host.hidden=true;host.replaceChildren();active=null;update=null}
-  const segments=new Map([[3.736,cast],[89.412,()=>project(false)],[103.285,()=>project(true)],[120.667,debug],[243.618,ending]]);
+  const segments=new Map([[3.736,cast],[89.412,()=>project(false)],[103.285,()=>project(true)],[120.667,walkTree],[243.618,ending]]);
   window.workshop={close,connect:controls=>{api=controls},draw(t,start){
     last=t;
     const make=segments.get(start);

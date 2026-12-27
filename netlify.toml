@@ -99,3 +99,20 @@
   for = "/vendor/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000"
+
+# 放映预加载会把这些图一次读进缓存。这里全是纯图片目录（不含 HTML），
+# 上长缓存后，播放时不会因为一次 304 重新向网络要同一张图。
+[[headers]]
+  for = "/support/intro/avatars/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/support/drafts/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/media/cover/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"

@@ -62,3 +62,65 @@
 #screen.dawn :is(.fold,#cut),#workshop .cast{text-shadow:0 2px 12px #14244399}
 #workshop .cast button{text-shadow:none}
 #workshop .cast small{color:#fff}
+
+/* QQListener 的递归窗口树：代码与窗口节点同屏，边走边看。 */
+#workshop:has(.walk){background:radial-gradient(ellipse at 78% 20%,#0b7894,transparent 60%),linear-gradient(130deg,#06203e,#0b3a61 65%,#0c5b6a)}
+.walk{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:5%;max-width:1460px;min-height:0}
+.walk-code-panel{display:flex;flex-direction:column;min-width:0;min-height:0}
+#workshop .walk h2{margin:8px 0 14px;font-size:clamp(25px,2.9vw,50px);line-height:1.23;letter-spacing:-.035em}
+.walk-code{flex:1;min-height:0;margin:0;padding:13px 16px 13px 10px;overflow:auto;border:1px solid #ffffff29;border-radius:11px;background:#031527e6;box-shadow:0 18px 40px #001a304d;counter-reset:walkline;scrollbar-width:thin;scrollbar-color:#87ffe680 transparent}
+.walk-code code{display:block;font:500 clamp(9.5px,.72vw,12px)/1.7 Consolas,'Cascadia Mono',monospace}
+.walk-line{position:relative;display:block;padding-left:2.4em;white-space:pre;counter-increment:walkline;color:#cfe9f1;border-radius:4px}
+.walk-line:before{content:counter(walkline);position:absolute;left:0;width:1.6em;text-align:right;color:#4f8094;font-size:.9em}
+.walk-line.is-active{background:linear-gradient(90deg,#87ffe625,#87ffe608 78%,transparent);color:#fff;box-shadow:inset 2px 0 #87ffe6}
+.walk-line.is-recursing{background:#ffd58a1c;color:#ffe6b0;box-shadow:inset 2px 0 #ffd58a}
+.walk-code .c-kw{color:#caa7ff}.walk-code .c-fn{color:#7de6ff}.walk-code .c-str{color:#ffe08a}.walk-code .c-num{color:#ffb5ab}.walk-code .walk-max{color:#ffd58a;font-weight:700}
+#workshop .walk-src{margin:8px 0 0;color:#9bd7e3;font-size:clamp(11px,.9vw,15px);line-height:1.5;letter-spacing:.02em}
+#workshop .walk-src:before{content:'↳ ';color:#87ffe6}
+.walk-panel{display:flex;flex-direction:column;min-width:0;min-height:0;padding:14px 16px;border:1px solid #ffffff26;border-radius:12px;background:#041a2fd9;box-shadow:0 18px 40px #001a304d}
+.walk-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex:none}
+.walk-panel-head small{white-space:nowrap}
+.walk-count{font:600 clamp(10px,.82vw,13px)/1.5 var(--mono);color:#bff8ef;white-space:nowrap}
+.walk-depth{display:flex;align-items:center;gap:9px;flex:none;margin:9px 0 6px;color:#c9edf5;font:clamp(11px,.9vw,14px)/1.4 var(--mono)}
+.walk-depth input{flex:1;min-width:60px;accent-color:#87ffe6}
+#workshop .walk-depth output{display:inline;min-height:0;margin:0;color:#87ffe6;font-weight:700;line-height:inherit}
+.walk-tree{flex:1;min-height:0;margin:0;padding:3px 4px 3px 0;overflow:auto;list-style:none;scrollbar-width:thin;scrollbar-color:#87ffe680 transparent}
+.walk-tree li{padding-left:calc(var(--depth) * clamp(8px,.9vw,15px))}
+#workshop button.walk-node{display:block;width:100%;min-height:0;margin:0;padding:2px 7px;border:0;border-radius:5px;background:transparent;box-shadow:none;color:#b9dce5;text-align:left;font:500 clamp(9px,.68vw,11.5px)/1.65 Consolas,'Cascadia Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.45;transition:background .16s,color .16s,opacity .16s}
+#workshop button.walk-node:hover{background:#ffffff14;color:#f4ffff;opacity:1}
+#workshop button.walk-node.is-visited{opacity:1;color:#e5f9ff}
+#workshop button.walk-node.is-current{background:#87ffe61f;color:#fff;opacity:1;box-shadow:inset 2px 0 #87ffe6}
+#workshop button.walk-node.is-toast.is-visited{color:#d7fff6}
+.walk-node .wn-type{color:#8fe6ff}.walk-node .wn-name{color:#fff}.walk-node .wn-class{color:#ffd58a}.walk-node.is-toast .wn-class{color:#87ffe6}
+.walk-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;margin-top:9px}
+#workshop .walk-controls button{min-height:34px;padding:5px 13px;font-size:clamp(12px,.95vw,15px)}
+.walk-hint{color:#91c4d2;font-size:clamp(11px,.85vw,13px)}
+#workshop .walk-status{display:block;flex:none;min-height:1.5em;margin:8px 0 0;color:#c8f7f1;font-size:clamp(11px,.9vw,14px);line-height:1.55}
+@media(max-width:760px) and (orientation:portrait){
+ #workshop .walk{display:flex;flex-direction:column;justify-content:center;gap:1.2svh}
+ #workshop .walk-code-panel,#workshop .walk-panel{flex:1 1 0;min-height:0}
+ #workshop .walk h2{font-size:clamp(18px,5.8vw,26px);margin:4px 0 8px}
+ #workshop .walk-code code{font-size:9.5px}
+ #workshop .walk-src,#workshop .walk-hint{display:none}
+ #workshop .walk-panel{padding:10px 12px}
+ #workshop .walk-tree{min-height:80px}
+ #workshop .walk-depth{font-size:11px;margin:6px 0 3px}
+ #workshop .walk-controls button{min-height:30px;padding:4px 11px;font-size:12px}
+ #workshop .walk-status{font-size:12px;margin-top:5px;min-height:1.2em}
+}
+@media(max-height:680px){
+ #workshop .walk h2{font-size:clamp(20px,2.4vw,34px);margin:4px 0 8px}
+ #workshop .walk-code code{font-size:clamp(8.5px,.7vw,11px)}
+ #workshop .walk-panel{padding:8px 12px}
+ #workshop .walk-src,#workshop .walk-hint{display:none}
+ #workshop .walk-controls{margin-top:6px}
+ #workshop .walk-controls button{min-height:30px;padding:4px 11px}
+ #workshop .walk-status{font-size:12px;min-height:1.2em;margin-top:5px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #workshop .walk h2{font-size:20px;margin:2px 0 5px}
+ #workshop .walk-code code{font-size:8px}
+ #workshop .walk-panel{padding:6px 10px}
+ #workshop .walk-controls button{min-height:26px;padding:3px 8px;font-size:11px}
+ #workshop .walk-status{font-size:11px;margin-top:3px}
+}
